@@ -81,11 +81,21 @@ function walk(k){let c=D.t,g=start(),L=[];for(const i of S.p.slice(0,k)){const n
 const mv=(n,pc)=>{const[a,b]=sp(n.m);return a==b?"한 수 쉼":nt(a)+nm(pc)+" → "+nt(b)};
 const ev=v=>v==null?"":Math.abs(v)>9000?(v>0?"초":"한")+" 승리 수순":Math.abs(v)<5?"비슷":(v>0?"초 +":"한 +")+(Math.abs(v)/100).toFixed(2);
 const skin=()=>S.skin==null?(matchMedia("(prefers-color-scheme: dark)").matches?1:0):S.skin;
-let lastH="",rseq=0;
+let lastH="";
+// 판 그림 문자열(h)의 선·원·다각형·윤곽선·글자를 canvas 2D로 직접 그린다.
+// (SVG를 그림으로 불러 그리면 삼성 인터넷이 그 안의 색까지 어둡게 바꾼다)
 function render(h){lastH=h;const p=PAL[skin()],cv=$("cv"),w=cv.clientWidth||372,d=Math.min(3,devicePixelRatio||1),W=Math.round(w*d),H=Math.round(W*418/372);
-const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 372 418" font-family="sans-serif"><rect width="372" height="418" rx="10" fill="${p.wood}"/>${h.replace(/var\(--(\w+)\)/g,(_,k)=>p[k]||"#000")}</svg>`;
-const u=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml"})),im=new Image,q=++rseq;
-im.onload=()=>{if(q==rseq){if(cv.width!=W)cv.width=W;if(cv.height!=H)cv.height=H;const x=cv.getContext("2d");x.clearRect(0,0,W,H);x.drawImage(im,0,0,W,H)}URL.revokeObjectURL(u)};im.onerror=()=>URL.revokeObjectURL(u);im.src=u}
+if(cv.width!=W)cv.width=W;if(cv.height!=H)cv.height=H;const x=cv.getContext("2d"),k=W/372;x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,372,418);
+const col=v=>v==null?null:v=="none"||v=="transparent"?null:v.replace(/var\(--(\w+)\)/,(_,n)=>p[n]||"#000");
+const paint=(a,defFill)=>{const f=a.fill===undefined?defFill:col(a.fill),s=col(a.stroke);if(f){x.fillStyle=f;x.fill(a._p||undefined)}if(s){x.strokeStyle=s;x.lineWidth=+(a["stroke-width"]||1);x.setLineDash(a["stroke-dasharray"]?a["stroke-dasharray"].split(/[ ,]+/).map(Number):[]);a._p?x.stroke(a._p):x.stroke();x.setLineDash([])}};
+x.fillStyle=p.wood;x.beginPath();x.roundRect?x.roundRect(0,0,372,418,10):x.rect(0,0,372,418);x.fill();
+const re=/<(line|circle|polygon|path)\s([^>]*?)\/>|<text\s([^>]*)>([^<]*)<\/text>/g;let m;
+while(m=re.exec(h)){const a={};(m[2]||m[3]).replace(/([\w-]+)="([^"]*)"/g,(_,n,v)=>{a[n]=v});
+if(m[1]=="line"){x.beginPath();x.moveTo(+a.x1,+a.y1);x.lineTo(+a.x2,+a.y2);paint(a,null)}
+else if(m[1]=="circle"){x.beginPath();x.arc(+a.cx,+a.cy,+a.r,0,7);paint(a,"#000")}
+else if(m[1]=="polygon"){const q=a.points.trim().split(/[ ,]+/).map(Number);x.beginPath();for(let i=0;i<q.length;i+=2)i?x.lineTo(q[i],q[i+1]):x.moveTo(q[i],q[i+1]);x.closePath();paint(a,"#000")}
+else if(m[1]=="path"){x.save();(a.transform||"").replace(/(translate|scale)\(([^)]*)\)/g,(_,f,v)=>{const n=v.trim().split(/[ ,]+/).map(Number);f=="translate"?x.translate(n[0],n[1]||0):x.scale(n[0],n[1]==null?n[0]:n[1])});a._p=new Path2D(a.d);paint(a,"#000");x.restore()}
+else{x.font=`${a["font-weight"]||400} ${a["font-size"]||16}px sans-serif`;x.textAlign=a["text-anchor"]=="middle"?"center":"left";x.fillStyle=col(a.fill)||"#000";x.fillText(m[4],+a.x,+a.y)}}}
 function oct(x,y,r){let s="";for(let i=0;i<8;i++){const a=Math.PI/8+i*Math.PI/4;s+=(x+r*Math.cos(a)).toFixed(1)+","+(y+r*Math.sin(a)).toFixed(1)+" "}return s}
 function gameWalk(){const g=start(),L=[];for(const m of S.g.mv){const[a,b]=sp(m),pc=g[a];L.push({n:{m,v:null,r:[]},pc});if(a!=b){g[b]=pc;delete g[a]}}return{g,c:[],L}}
 function draw(){const{g,c,L}=S.g?gameWalk():walk(999),n=L.length,X=x=>30+(S.me?8-mx(x):mx(x))*40,Y=r=>22+(S.me?r-1:10-r)*40,P=t=>{const[x,r]=xy(t);return[X(x),Y(r)]};
