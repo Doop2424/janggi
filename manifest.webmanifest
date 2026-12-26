@@ -1,0 +1,30 @@
+{
+ "name": "귀마 초반 연구판",
+ "short_name": "장기 연구판",
+ "description": "장기 귀마 포진 초반 연구, AI와 직접 두기, 실수 복기",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#e8bd74",
+ "theme_color": "#e8bd74",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

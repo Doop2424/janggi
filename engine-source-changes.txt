@@ -1,0 +1,425 @@
+Fairy-Stockfish commit 4779441312a5ddfbee5e340ce46a6b95d23cd421
+Build script (mk.sh):
+S="$(ls *.cpp | grep -v '^main.cpp\|ffish\|pyffish') syzygy/tbprobe.cpp nnue/evaluate_nnue.cpp nnue/features/half_ka_v2.cpp nnue/features/half_ka_v2_variants.cpp"
+python3 -m ziglang c++ -target wasm32-wasi -std=c++17 -O3 -s -msimd128 -mbulk-memory -DNDEBUG -DLARGEBOARDS -DPRECOMPUTED_MAGICS -DNNUE_EMBEDDING_OFF -DIS_64BIT -D_WASI_EMULATED_MMAN -D_WASI_EMULATED_SIGNAL -D_WASI_EMULATED_PROCESS_CLOCKS -fno-exceptions -I. -include shim.h -mexec-model=reactor -Wl,-z,stack-size=8388608 $S -lwasi-emulated-mman -o ../eng.wasm > /tmp/w.log 2>&1; grep -E "error|undefined" -A3 /tmp/w.log | head -40; ls -la ../eng.wasm
+diff -ruN -x '*.o' -x stockfish -x '*.nnue' -x .depend fs/src/api.cpp w/api.cpp
+--- fs/src/api.cpp	1970-01-01 00:00:00.000000000 +0000
++++ w/api.cpp	2026-12-25 14:09:00.073561317 +0000
+@@ -0,0 +1,27 @@
++#include <cstdio>
++#include <iostream>
++#include "bitboard.h"
++#include "endgame.h"
++#include "position.h"
++#include "psqt.h"
++#include "search.h"
++#include "thread.h"
++#include "tt.h"
++#include "uci.h"
++#include "piece.h"
++#include "variant.h"
++#include "xboard.h"
++using namespace Stockfish;
++extern const unsigned char* gEmbeddedNNUEData; extern unsigned int gEmbeddedNNUESize;
++static char n0[]="fsf"; static char* av[]={n0,nullptr};
++extern "C" {
++__attribute__((export_name("alloc"))) void* alloc_(int n){return malloc(n);}
++__attribute__((export_name("setup"))) void setup_(unsigned char* p,int n){
++  gEmbeddedNNUEData=p;gEmbeddedNNUESize=n;
++  pieceMap.init();variants.init();CommandLine::init(1,av);UCI::init(Options);Tune::init();
++  PSQT::init(variants.find(Options["UCI_Variant"])->second);Bitboards::init();Position::init();Bitbases::init();Endgames::init();
++  Threads.set(1);Search::clear();Eval::NNUE::init();
++}
++__attribute__((export_name("run"))) void run_(){clearerr(stdin);std::cin.clear();UCI::loop(1,av);std::cout<<std::flush;}
++}
++extern "C" int madvise(void*,size_t,int){return 0;}
+diff -ruN -x '*.o' -x stockfish -x '*.nnue' -x .depend fs/src/benchmark.cpp w/benchmark.cpp
+--- fs/src/benchmark.cpp	2026-12-25 12:10:58.460247319 +0000
++++ w/benchmark.cpp	2026-12-25 14:06:35.340145421 +0000
+@@ -1,3 +1,4 @@
++#include <fstream>
+ /*
+   Stockfish, a UCI chess playing engine derived from Glaurung 2.1
+   Copyright (C) 2004-2022 The Stockfish developers (see AUTHORS file)
+@@ -146,7 +147,7 @@
+     else
+     {
+         string   fen;
+-        ifstream file(fenFile);
++        one::ifstream file(fenFile);
+ 
+         if (!file.is_open())
+         {
+diff -ruN -x '*.o' -x stockfish -x '*.nnue' -x .depend fs/src/evaluate.cpp w/evaluate.cpp
+--- fs/src/evaluate.cpp	2026-12-25 12:11:52.131446879 +0000
++++ w/evaluate.cpp	2026-12-25 14:06:35.342325033 +0000
+@@ -49,10 +49,10 @@
+ #if !defined(_MSC_VER) && !defined(NNUE_EMBEDDING_OFF)
+ INCBIN(EmbeddedNNUE, EvalFileDefaultName);
+ #else
+-const unsigned char gEmbeddedNNUEData[1] = {0x0};
++const unsigned char* gEmbeddedNNUEData=nullptr;
+ [[maybe_unused]]
+ const unsigned char* const gEmbeddedNNUEEnd  = &gEmbeddedNNUEData[1];
+-const unsigned int         gEmbeddedNNUESize = 1;
++unsigned int gEmbeddedNNUESize = 0;
+ #endif
+ 
+ 
+@@ -119,7 +119,7 @@
+         {
+             if (directory != "<internal>")
+             {
+-                ifstream stream(directory + eval_file, ios::binary);
++                one::ifstream stream(directory + eval_file, ios::binary);
+                 if (load_eval(eval_file, stream))
+                     eval_file_loaded = eval_file;
+             }
+diff -ruN -x '*.o' -x stockfish -x '*.nnue' -x .depend fs/src/evaluate.h w/evaluate.h
+--- fs/src/evaluate.h	2026-12-25 12:10:58.460247319 +0000
++++ w/evaluate.h	2026-12-25 14:06:35.343157643 +0000
+@@ -43,7 +43,7 @@
+ // The default net name MUST follow the format nn-[SHA256 first 12 digits].nnue
+ // for the build process (profile-build and fishtest) to work. Do not change the
+ // name of the macro, as it is used in the Makefile.
+-#define EvalFileDefaultName "nn-3475407dc199.nnue"
++#define EvalFileDefaultName "janggi.nnue"
+ 
+ namespace NNUE {
+ 
+diff -ruN -x '*.o' -x stockfish -x '*.nnue' -x .depend fs/src/misc.cpp w/misc.cpp
+--- fs/src/misc.cpp	2026-12-25 12:10:58.460850971 +0000
++++ w/misc.cpp	2026-12-25 14:06:46.959249650 +0000
+@@ -109,7 +109,7 @@
+         out(cout.rdbuf(), file.rdbuf()) {}
+     ~Logger() { start(""); }
+ 
+-    ofstream file;
++    one::ofstream file;
+     Tie      in, out;
+ 
+    public:
+@@ -119,7 +119,7 @@
+ 
+         if (!fname.empty() && !l.file.is_open())
+         {
+-            l.file.open(fname, ifstream::out);
++            l.file.open(fname, one::ifstream::out);
+ 
+             if (!l.file.is_open())
+             {
+@@ -151,7 +151,7 @@
+ 
+     const string months("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec");
+     string       month, day, year;
+-    stringstream ss, date(__DATE__);  // From compiler, format is "Sep 21 2008"
++    stringstream ss, date("Dec 25 2026");  // From compiler, format is "Sep 21 2008"
+ 
+     ss << "Fairy-Stockfish " << Version << setfill('0');
+ 
+@@ -320,7 +320,7 @@
+ 
+ std::ostream& operator<<(std::ostream& os, SyncCout sc) {
+ 
+-    static std::mutex m;
++    static one::mutex m;
+ 
+     if (sc == IO_LOCK)
+         m.lock();
+diff -ruN -x '*.o' -x stockfish -x '*.nnue' -x .depend fs/src/mk.sh w/mk.sh
+--- fs/src/mk.sh	1970-01-01 00:00:00.000000000 +0000
++++ w/mk.sh	2026-12-25 14:06:53.515627842 +0000
+@@ -0,0 +1,2 @@
++S="$(ls *.cpp | grep -v '^main.cpp\|ffish\|pyffish') syzygy/tbprobe.cpp nnue/evaluate_nnue.cpp nnue/features/half_ka_v2.cpp nnue/features/half_ka_v2_variants.cpp"
++python3 -m ziglang c++ -target wasm32-wasi -std=c++17 -O3 -s -msimd128 -mbulk-memory -DNDEBUG -DLARGEBOARDS -DPRECOMPUTED_MAGICS -DNNUE_EMBEDDING_OFF -DIS_64BIT -D_WASI_EMULATED_MMAN -D_WASI_EMULATED_SIGNAL -D_WASI_EMULATED_PROCESS_CLOCKS -fno-exceptions -I. -include shim.h -mexec-model=reactor -Wl,-z,stack-size=8388608 $S -lwasi-emulated-mman -o ../eng.wasm > /tmp/w.log 2>&1; grep -E "error|undefined" -A3 /tmp/w.log | head -40; ls -la ../eng.wasm
+diff -ruN -x '*.o' -x stockfish -x '*.nnue' -x .depend fs/src/movegen.cpp w/movegen.cpp
+--- fs/src/movegen.cpp	2026-12-25 12:10:58.460850971 +0000
++++ w/movegen.cpp	2026-12-25 14:07:45.934343903 +0000
+@@ -566,8 +566,8 @@
+ // returned stack-wise. This keeps the large MAX_MOVES array off the machine
+ // stack, whose 8MB limit deep searches can otherwise exceed (see issue #957),
+ // and avoids a heap allocation for each MoveList.
+-thread_local std::vector<std::unique_ptr<ExtMove[]>> moveBuffers;
+-thread_local size_t                                  usedMoveBuffers = 0;
++static std::vector<std::unique_ptr<ExtMove[]>> moveBuffers;
++static size_t                                  usedMoveBuffers = 0;
+ 
+ }  // namespace
+ 
+diff -ruN -x '*.o' -x stockfish -x '*.nnue' -x .depend fs/src/nnue/evaluate_nnue.cpp w/nnue/evaluate_nnue.cpp
+--- fs/src/nnue/evaluate_nnue.cpp	2026-12-25 12:10:58.460850971 +0000
++++ w/nnue/evaluate_nnue.cpp	2026-12-25 14:06:35.346372285 +0000
+@@ -456,7 +456,7 @@
+         actualFilename = EvalFileDefaultName;
+     }
+ 
+-    std::ofstream stream(actualFilename, std::ios_base::binary);
++    one::ofstream stream(actualFilename, std::ios_base::binary);
+     bool          saved = save_eval(stream);
+ 
+     msg = saved ? "Network saved successfully to " + actualFilename : "Failed to export a net";
+diff -ruN -x '*.o' -x stockfish -x '*.nnue' -x .depend fs/src/shim.h w/shim.h
+--- fs/src/shim.h	1970-01-01 00:00:00.000000000 +0000
++++ w/shim.h	2026-12-25 14:06:35.360541718 +0000
+@@ -0,0 +1,21 @@
++#pragma once
++#ifdef __cplusplus
++#include <utility>
++#include <cstdlib>
++// 브라우저 Worker 안에서 스레드 하나로만 돌리기 위한 대체 정의
++#include <istream>
++#include <ostream>
++#include <string>
++#include <ios>
++namespace one {
++struct ifstream:std::istream{ifstream():std::istream(nullptr){}template<class S>explicit ifstream(S&&,std::ios_base::openmode=std::ios_base::in):std::istream(nullptr){}template<class S>void open(S&&,std::ios_base::openmode=std::ios_base::in){}bool is_open()const{return false;}void close(){}};
++struct filebuf:std::streambuf{};
++struct ofstream:std::ostream{ofstream():std::ostream(nullptr){}template<class S>explicit ofstream(S&&,std::ios_base::openmode=std::ios_base::out):std::ostream(nullptr){}template<class S>void open(S&&,std::ios_base::openmode=std::ios_base::out){}bool is_open()const{return false;}void close(){}std::streambuf*rdbuf(){return nullptr;}};
++struct mutex{void lock(){}void unlock(){}bool try_lock(){return true;}};
++template<class M>struct lock_guard{explicit lock_guard(M&){}};
++template<class M>struct scoped_lock{explicit scoped_lock(M&){}};
++template<class M>struct unique_lock{explicit unique_lock(M&){}void lock(){}void unlock(){}};
++struct condition_variable{void notify_one(){}void notify_all(){}template<class L,class P>void wait(L&,P){}template<class L>void wait(L&){}};
++struct thread{thread(){}template<class F,class...A>explicit thread(F&&f,A&&...a){if constexpr(sizeof...(A)==0)f();}void join(){}void detach(){}static unsigned hardware_concurrency(){return 1;}};
++}
++#endif
+diff -ruN -x '*.o' -x stockfish -x '*.nnue' -x .depend fs/src/syzygy/tbprobe.cpp w/syzygy/tbprobe.cpp
+--- fs/src/syzygy/tbprobe.cpp	2026-12-25 12:10:58.461662780 +0000
++++ w/syzygy/tbprobe.cpp	2026-12-25 14:06:35.354292714 +0000
+@@ -28,7 +28,7 @@
+ #include <map>
+ #include <sstream>
+ #include <type_traits>
+-#include <mutex>
++#include "shim.h"
+ 
+ #include "../bitboard.h"
+ #include "../movegen.h"
+@@ -358,7 +358,7 @@
+ // class TBFile memory maps/unmaps the single .rtbw and .rtbz files. Files are
+ // memory mapped for best performance. Files are mapped at first access: at init
+ // time only existence of the file is checked.
+-class TBFile: public std::ifstream {
++class TBFile: public one::ifstream {
+ 
+     std::string fname;
+ 
+@@ -385,7 +385,7 @@
+         while (std::getline(ss, path, SepChar))
+         {
+             fname = path + "/" + f;
+-            std::ifstream::open(fname);
++            one::ifstream::open(fname);
+             if (is_open())
+                 return;
+         }
+@@ -1542,14 +1542,14 @@
+ template<TBType Type>
+ void* mapped(TBTable<Type>& e) {
+ 
+-    static std::mutex mutex;
++    static one::mutex mutex;
+ 
+     // Use 'acquire' to avoid a thread reading 'ready' == true while
+     // another is still working. (compiler reordering may cause this).
+     if (e.ready.load(std::memory_order_acquire))
+         return e.baseAddress;  // Could be nullptr if file does not exist
+ 
+-    std::scoped_lock<std::mutex> lk(mutex);
++    one::scoped_lock<one::mutex> lk(mutex);
+ 
+     if (e.ready.load(std::memory_order_relaxed))  // Recheck under lock
+         return e.baseAddress;
+diff -ruN -x '*.o' -x stockfish -x '*.nnue' -x .depend fs/src/thread.cpp w/thread.cpp
+--- fs/src/thread.cpp	2026-12-25 12:10:58.462856837 +0000
++++ w/thread.cpp	2026-12-25 14:06:35.355350287 +0000
+@@ -40,7 +40,7 @@
+     idx(n),
+     stdThread(&Thread::idle_loop, this) {
+ 
+-    wait_for_search_finished();
++    searching=false;
+ }
+ 
+ 
+@@ -83,9 +83,8 @@
+ 
+ void Thread::start_searching() {
+ 
+-    std::lock_guard<std::mutex> lk(mutex);
+-    searching = true;
+-    cv.notify_one();  // Wake up the thread in idle_loop()
++    one::lock_guard<one::mutex> lk(mutex);
++    if(exit)return;searching=true;search();searching=false;
+ }
+ 
+ 
+@@ -94,7 +93,7 @@
+ 
+ void Thread::wait_for_search_finished() {
+ 
+-    std::unique_lock<std::mutex> lk(mutex);
++    one::unique_lock<one::mutex> lk(mutex);
+     cv.wait(lk, [&] { return !searching; });
+ }
+ 
+@@ -114,7 +113,7 @@
+ 
+     while (true)
+     {
+-        std::unique_lock<std::mutex> lk(mutex);
++        one::unique_lock<one::mutex> lk(mutex);
+         searching = false;
+         cv.notify_one();  // Wake up anyone waiting for search finished
+         // Start ponder search from separate thread to prevent deadlock
+diff -ruN -x '*.o' -x stockfish -x '*.nnue' -x .depend fs/src/thread.h w/thread.h
+--- fs/src/thread.h	2026-12-25 12:10:58.462856837 +0000
++++ w/thread.h	2026-12-25 14:06:35.355475370 +0000
+@@ -20,9 +20,9 @@
+ #define THREAD_H_INCLUDED
+ 
+ #include <atomic>
+-#include <condition_variable>
+-#include <mutex>
+-#include <thread>
++#include "shim.h"
++#include "shim.h"
++#include "shim.h"
+ #include <vector>
+ 
+ #include "material.h"
+@@ -41,10 +41,10 @@
+ 
+ class Thread {
+ 
+-    std::mutex              mutex;
+-    std::condition_variable cv;
++    one::mutex              mutex;
++    one::condition_variable cv;
+     size_t                  idx;
+-    bool                    exit = false, searching = true;  // Set before starting std::thread
++    bool                    exit = false, searching = true;  // Set before starting one::thread
+     NativeThread            stdThread;
+ 
+    public:
+diff -ruN -x '*.o' -x stockfish -x '*.nnue' -x .depend fs/src/thread_win32_osx.h w/thread_win32_osx.h
+--- fs/src/thread_win32_osx.h	2026-12-25 12:10:58.462856837 +0000
++++ w/thread_win32_osx.h	2026-12-25 14:06:35.355558489 +0000
+@@ -19,7 +19,7 @@
+ #ifndef THREAD_WIN32_OSX_H_INCLUDED
+ #define THREAD_WIN32_OSX_H_INCLUDED
+ 
+-#include <thread>
++#include "shim.h"
+ 
+ /// On OSX threads other than the main thread are created with a reduced stack
+ /// size of 512KB by default, this is too low for deep searches, which require
+@@ -65,7 +65,7 @@
+ 
+ namespace Stockfish {
+ 
+-typedef std::thread NativeThread;
++typedef one::thread NativeThread;
+ 
+ }  // namespace Stockfish
+ 
+diff -ruN -x '*.o' -x stockfish -x '*.nnue' -x .depend fs/src/tt.cpp w/tt.cpp
+--- fs/src/tt.cpp	2026-12-25 12:10:58.462856837 +0000
++++ w/tt.cpp	2026-12-25 14:06:35.356201634 +0000
+@@ -18,7 +18,7 @@
+ 
+ #include <cstring>  // For std::memset
+ #include <iostream>
+-#include <thread>
++#include "shim.h"
+ 
+ #include "bitboard.h"
+ #include "misc.h"
+@@ -82,7 +82,7 @@
+ 
+ void TranspositionTable::clear() {
+ 
+-    std::vector<std::thread> threads;
++    std::vector<one::thread> threads;
+ 
+     for (size_t idx = 0; idx < Options["Threads"]; ++idx)
+     {
+@@ -100,7 +100,7 @@
+         });
+     }
+ 
+-    for (std::thread& th : threads)
++    for (one::thread& th : threads)
+         th.join();
+ }
+ 
+diff -ruN -x '*.o' -x stockfish -x '*.nnue' -x .depend fs/src/uci.cpp w/uci.cpp
+--- fs/src/uci.cpp	2026-12-25 12:10:58.462856837 +0000
++++ w/uci.cpp	2026-12-25 14:07:45.936216146 +0000
+@@ -290,10 +290,10 @@
+         while (std::getline(cin, line) && line != token)
+             ss << line << std::endl;
+         if (check)
+-            variants.parse_istream<true>(ss);
++            ;
+         else
+         {
+-            variants.parse_istream<false>(ss);
++            ;
+             Options["UCI_Variant"].set_combo(variants.get_keys());
+         }
+     }
+diff -ruN -x '*.o' -x stockfish -x '*.nnue' -x .depend fs/src/variant.cpp w/variant.cpp
+--- fs/src/variant.cpp	2026-12-25 12:10:58.462856837 +0000
++++ w/variant.cpp	2026-12-25 14:06:35.357712647 +0000
+@@ -2252,7 +2252,7 @@
+ void VariantMap::parse(std::string path) {
+     if (path.empty() || path == "<empty>")
+         return;
+-    std::ifstream file(path);
++    one::ifstream file(path);
+     if (!file.is_open())
+     {
+         std::cerr << "Unable to open file " << path << std::endl;
+diff -ruN -x '*.o' -x stockfish -x '*.nnue' -x .depend fs/src/xboard.cpp w/xboard.cpp
+--- fs/src/xboard.cpp	2026-12-25 12:10:58.462856837 +0000
++++ w/xboard.cpp	2026-12-25 14:06:35.358600380 +0000
+@@ -73,7 +73,7 @@
+ 
+ void StateMachine::start_pending_ponder() {
+ 
+-    std::lock_guard<std::mutex> lock(mutex);
++    one::lock_guard<one::mutex> lock(mutex);
+     // The ponder search might have been started already by process_command()
+     if (ponderMove != MOVE_NONE)
+         ponder();
+@@ -202,7 +202,7 @@
+ /// StateMachine::process_command() processes commands of the XBoard protocol.
+ 
+ void StateMachine::process_command(std::string token, std::istringstream& is) {
+-    std::lock_guard<std::mutex> lock(mutex);
++    one::lock_guard<one::mutex> lock(mutex);
+ 
+     // If the search that played the last move has a pending ponder search,
+     // start it before processing the command, so that e.g. a ponder hit is
+diff -ruN -x '*.o' -x stockfish -x '*.nnue' -x .depend fs/src/xboard.h w/xboard.h
+--- fs/src/xboard.h	2026-12-25 12:10:58.462856837 +0000
++++ w/xboard.h	2026-12-25 14:06:35.358800602 +0000
+@@ -21,7 +21,7 @@
+ 
+ #include <algorithm>
+ #include <atomic>
+-#include <mutex>
++#include "shim.h"
+ #include <sstream>
+ #include <string>
+ 
+@@ -59,7 +59,7 @@
+     std::atomic<Move> ponderMove;
+ 
+    private:
+-    std::mutex         mutex;
++    one::mutex         mutex;
+     Position&          pos;
+     StateListPtr&      states;
+     std::deque<Move>   moveList;
