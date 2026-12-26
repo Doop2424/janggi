@@ -21,6 +21,7 @@ h1{font:700 26px/1.1 "Noto Serif KR",serif;margin:0 0 10px}
 select{font:inherit;font-size:16px;font-weight:700;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px 10px;width:100%}
 .set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:560px;margin:auto}
 .set button{border-color:var(--line);font-size:14px;line-height:1.3;padding:5px 6px}.set b{display:block;font-weight:700}
+#st{max-width:560px;margin:0 auto 10px;font-size:14px;line-height:1.5}#wb{height:10px;border-radius:5px;background:var(--han);overflow:hidden;margin:4px 0}#wc{display:block;height:100%;width:50%;background:var(--cho)}
 #bw{position:relative;max-width:560px;margin:8px auto}#cv{display:block;width:100%;aspect-ratio:372/418}#bd{position:absolute;inset:0;width:100%;height:100%}
 .nav{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:8px;max-width:560px;margin:auto}
 .nav button{border-color:var(--line)}#play{grid-column:1/-1;background:var(--han);color:var(--bg);font-weight:700;border:0}.nav[hidden]{display:none}#rvb{display:block;width:100%;max-width:560px;margin:8px auto 0;border-color:var(--line);font-weight:700}#rvb[hidden]{display:none}#rvm{max-width:560px;margin:6px auto 0;font-size:14px}#rvm:empty{display:none}#rn{margin-top:0}#ru{grid-column:1/-1}#cl{max-width:560px;margin:6px auto 0;font-size:13px}#nx{background:var(--on);color:var(--bg);font-weight:700}
@@ -28,6 +29,7 @@ select{font:inherit;font-size:16px;font-weight:700;color:inherit;background:var(
 <div class="left"><h1>귀마 초반 연구판</h1>
 <div class="set"><button id="side"></button><button id="form"></button><button id="sk"></button></div><label class="opp" for="face">상대 포진<select id="face"></select></label>
 <div id="bw"><canvas id="cv" role="img" aria-label="장기판"></canvas><svg id="bd" viewBox="0 0 372 418" aria-hidden="true"></svg></div>
+<div id="st"><div id="sp"></div><div id="wb"><i id="wc"></i></div><div id="wt"></div></div>
 <div class="nav" id="sn"><button id="rs">처음</button><button id="pv">이전</button><button id="nx">추천 수 두기</button><button id="b10">−10수</button><button id="f10">+10수</button><button id="end">끝까지 가기</button><button id="play">여기서 직접 두기</button></div>
 <div class="nav" id="pn" hidden><button id="un">무르기</button><button id="ps">한 수 쉬기</button><button id="hi">힌트 보기</button><button id="lv"></button><button id="new">새로 시작</button><button id="ex">연구판으로</button><button id="ru"></button></div>
 <div class="nav" id="rn" hidden><button id="rr">다시 풀기</button><button id="ra">정답 보기</button><button id="rnx">다음 문제</button><button id="rw">이유 보기</button><button id="rd">지우기</button><button id="rx">그만하기</button></div>
@@ -47,6 +49,9 @@ details{border-top:1px solid var(--rule);padding:12px 0;font-size:14px;color:var
 <details><summary>읽는 법과 한계</summary>
 <p>판 색 버튼은 자동 → 밝게 → 어둡게 순서로 바뀝니다. 휴대폰이 어둡게 보기여도 판과 기물은 정해 둔 색 그대로 나옵니다.</p>
 <p>좌표는 가로줄, 세로줄 순서입니다. 79는 7번 가로줄, 9번 세로줄입니다.</p>
+<p>기물 점수는 차 13, 포 7, 마 5, 상 3, 사 3, 졸·병 2점으로 세고 한에 덤 1.5점을 더합니다.</p>
+<p>후보 수 옆의 %는 그 수를 뒀을 때 앞서는 쪽의 추정 승률입니다.</p>
+<p>추정 승률은 엔진 평가를 체스에서 흔히 쓰는 환산식으로 바꾼 값입니다. 장기 대국 결과로 보정한 숫자가 아니라서 대략적인 느낌으로만 보세요.</p>
 <p>평가는 유리한 쪽과 그 크기입니다. 0.1~0.2 차이는 우열로 보기 어렵습니다.</p>
 <p>장기 엔진 Fairy-Stockfish와 장기용 신경망으로 국면마다 2.5~8초 분석했습니다. 빅장이 없는 규칙입니다.</p>
 <p>이유는 엔진이 말한 것이 아니라, 수를 두기 전과 후의 판(위협, 보호, 기물의 길, 손을 뺐을 때 손해)을 비교해 만든 설명입니다.</p>
@@ -116,6 +121,10 @@ if(E.hint){const[a,b]=sp(E.hint);if(a!=b){const[x1,y1]=P(a),[x2,y2]=P(b);h+=`<li
 if(E.line)E.line.forEach((m,i)=>{const[a,b]=sp(m);if(a==b)return;const[x1,y1]=P(a),[x2,y2]=P(b);h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ink)" stroke-width="3" stroke-dasharray="${i%2?"5 4":""}"/><circle cx="${x2}" cy="${y2}" r="11" fill="var(--ink)"/><text x="${x2}" y="${y2+5}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--bg)">${i+1}</text>`});
 for(let x=0;x<9;x++)for(let r=1;r<11;r++)hit+=`<rect data-t="${String.fromCharCode(97+x)+r}" x="${X(x)-20}" y="${Y(r)-20}" width="40" height="40" fill="transparent"/>`}
 $("bd").innerHTML=hit;render(h);
+{let pc=0,ph=1.5;for(const t in g){const q=g[t];q<"a"?pc+=val[q.toLowerCase()]:ph+=val[q]}
+const u0=L[n-1],v=S.g?E.ev:u0&&u0.n.v!=null?u0.n.v:c[0]&&c[0].v!=null?c[0].v:null,w=v==null?50:wp(v);
+$("sp").innerHTML=`기물 점수: <b class="C">초 ${pc}점</b> · <b class="H">한 ${ph}점</b> (한은 덤 1.5점 포함)`;$("wc").style.width=w+"%";
+$("wt").innerHTML=v==null?"추정 승률: 계산 중":`추정 승률: <b class="C">초 ${w}%</b> · <b class="H">한 ${100-w}%</b> (평가 ${ev(v)})`}
 $("sn").hidden=!!S.g;$("pn").hidden=!S.g||!!E.rv;$("rn").hidden=!E.rv;$("rvb").hidden=!!E.rv;$("rvb").textContent=EL.length?`내 실수 다시 풀기 (${EL.length}문제)`:"내 실수 다시 풀기 (아직 없음)";$("lv").textContent="상대: "+LV[S.lv][0];$("ru").textContent="규칙: "+RULE[S.rule];
 const u=L[n-1];$("now").innerHTML=u?`${n}수 <span class="${u.pc<"a"?"C":"H"}">${u.pc<"a"?"초":"한"}</span> ${mv(u.n,u.pc)}${u.n.v!=null?" · "+ev(u.n.v):""}`:"첫수를 골라 보세요";
 $("why").innerHTML=u?u.n.r.map(r=>`<li>${txt(r)}</li>`).join(""):"<li>판의 번호나 아래 후보를 누르면 그 수로 진행합니다.</li>";
@@ -124,12 +133,14 @@ $("now").innerHTML=esc(E.over||E.msg||(my?`${S.rule&&!E.rv&&facing(g)?"빅장입
 $("why").innerHTML=(E.note.length?E.note:["기물을 누르면 갈 수 있는 자리가 표시됩니다."]).map(t=>`<li>${txt(t)}</li>`).join("");$("ch").textContent="";$("cs").innerHTML=""}
 const cho=n%2==0,mine=cho!=!!S.me;
 if(!S.g)$("ch").textContent=c.length?`${mine?"내":"상대"} 차례 (${cho?"초":"한"}) · 후보 ${c.length}개`:n&&L[n-1].n.end||`여기까지 ${n}수입니다. 이전이나 처음을 눌러 다른 수를 골라 보세요`;
-if(!S.g)$("cs").innerHTML=c.map((k,i)=>`<button class="c" data-i="${i}"><span><b>${i+1}. ${mv(k,g[sp(k.m)[0]])}</b><i>${k.v==null?"이어지는 수":k.st?"상대의 포진 수":k.e||k.a?"엔진끼리 이어 둔 수":i==0?"추천":"추천보다 −"+(Math.max(0,k.g)/100).toFixed(2)}</i><em class="${k.v>0?"C":"H"}">${ev(k.v)}</em></span><small>${txt(k.r[0])}</small></button>`).join("");
+if(!S.g)$("cs").innerHTML=c.map((k,i)=>`<button class="c" data-i="${i}"><span><b>${i+1}. ${mv(k,g[sp(k.m)[0]])}</b><i>${k.v==null?"이어지는 수":k.st?"상대의 포진 수":k.e||k.a?"엔진끼리 이어 둔 수":i==0?"추천":"추천보다 −"+(Math.max(0,k.g)/100).toFixed(2)}</i><em class="${k.v>0?"C":"H"}">${ev(k.v)}${k.v==null?"":" · "+Math.max(wp(k.v),100-wp(k.v))+"%"}</em></span><small>${txt(k.r[0])}</small></button>`).join("");
 $("ph").textContent=n?n>24?"최근 24수":"지금까지 둔 수":"";$("path").innerHTML=L.map((q,i)=>`<button data-k="${i+1}" class="${q.pc<"a"?"C":"H"}">${i+1}. ${mv(q.n,q.pc)}</button>`).slice(-24).join("");
 $("side").innerHTML="내 편<b>"+(S.me?"한":"초")+"</b>";$("form").innerHTML="내 차림<b>"+form()+"</b>";$("sk").innerHTML="판 색<b>"+(S.skin==null?"자동":S.skin?"어둡게":"밝게")+"</b>";$("face").value=S.k;
 for(const i of["nx","f10","end"])$(i).style.visibility=c.length?"":"hidden";
 save()}
 const val={r:13,c:7,n:5,b:3,a:3,p:2,k:0};
+// 엔진 평가(100 = 졸 반 개쯤)를 승률로 바꾸는 일반적인 환산식. 장기에 맞춰 보정한 값은 아니다.
+const wp=v=>Math.abs(v)>9000?(v>0?100:0):Math.round(100/(1+Math.exp(-0.00368208*v)));
 function ask(cmd){return new Promise((ok,no)=>{const L=[];E.w.onmessage=e=>{const m=e.data;if(m.line!=null)L.push(m.line);else if(m.error)no(m.error);else ok(L)};E.w.onerror=e=>no(e.message);E.w.postMessage(cmd)})}
 async function bytes(u,f){const r=await fetch(u);if(!r.ok)throw Error(u);const rd=r.body.getReader(),A=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;A.push(value);n+=value.length;f&&f(n)}return await new Blob(A).arrayBuffer()}
 async function boot(){if(E.w)return;const w=new Worker("worker.js");E.w=w;try{const wasm=await bytes("eng.wasm.bin");
@@ -190,7 +201,7 @@ function rvOpen(i){if(!EL.length){const R=E.rv;if(R){S.me=R.me0;E.rv=null;reset(
 const R=E.rv,e=EL[i%EL.length];E.rv={e,i:i%EL.length,me0:R?R.me0:S.me,g0:R?R.g0:S.g,shown:0,base:null,legal:[]};S.me=e.me?1:0;$("rvm").textContent="";reset(e.mv.slice())}
 function rvClose(){const R=E.rv;if(!R)return;S.me=R.me0;E.rv=null;reset(R.g0?R.g0.mv:null)}
 async function rvTurn(){if(E.busy||!S.g||!E.rv||E.rv.view)return;E.busy=1;const R=E.rv,G=S.g,e=R.e,mv=G.mv,live=()=>E.rv===R&&S.g===G;E.sel=null;try{await boot();
-if(mv.length==e.mv.length){if(!R.base){E.legal=[];E.msg="문제를 준비하는 중입니다";draw();const legal=await legalOf(mv),base=await think(mv,700,20);if(live()){R.legal=legal;R.base=base}}
+if(mv.length==e.mv.length){if(!R.base){E.legal=[];E.msg="문제를 준비하는 중입니다";draw();const legal=await legalOf(mv),base=await think(mv,700,20);if(live()){R.legal=legal;R.base=base;E.ev=base.v==null?null:(e.me?-base.v:base.v)}}
 if(live()){E.legal=R.legal;E.msg=`복기 ${R.i+1}/${EL.length} · ${mv.length%2?"한":"초"} 차례, 더 좋은 수를 찾아보세요`;const g=gameWalk().g;
 if(!E.note.length)E.note=[`실전에서는 ${mvName(g,e.bad)}를 두어 약 ${e.d>=5000?"승부가 바뀔 만큼":(e.d/100).toFixed(1)} 손해를 봤습니다.`,"기물을 눌러 다른 수를 두어 보세요. 왜 나쁜지는 '이유 보기'에 나옵니다."];draw()}}
 else{E.legal=[];E.msg="채점하는 중입니다";draw();const a=await think(mv,700,20);if(live()){const m=mv[mv.length-1],d=(R.base.v??0)+(a.v??0),ok=m==R.base.b||d<=20,g=gameWalkAt(e.mv.length);
@@ -208,8 +219,8 @@ $("rd").onclick=()=>{const R=E.rv;if(!R.done)dropErr(R.e);rvOpen(R.i)};
 async function turn(){if(E.rv)return rvTurn();if(E.busy||!S.g)return;E.busy=1;const G=S.g;E.sel=null;E.hint=null;E.over="";try{await boot();
 for(;;){if(S.g!==G)break;const mv=G.mv,my=(mv.length%2==0)!=!!S.me,legal=await legalOf(mv);if(S.g!==G)break;
 E.over=finish(mv,legal);E.legal=my&&!E.over?legal:[];draw();if(E.over)break;
-if(my){const k=mv.length,r=await think(mv,500,20);if(S.g===G&&G.mv.length==k)E.base={k,...r};break}
-const[,ms,sk]=LV[S.lv],best=await think(mv,sk==20?ms:500,20);if(S.g!==G)break;
+if(my){const k=mv.length,r=await think(mv,500,20);if(S.g===G&&G.mv.length==k){E.base={k,...r};if(r.v!=null){E.ev=S.me?-r.v:r.v;draw()}}break}
+const[,ms,sk]=LV[S.lv],best=await think(mv,sk==20?ms:500,20);if(S.g!==G)break;if(best.v!=null)E.ev=S.me?best.v:-best.v;
 const B=E.base;if(B&&B.k==mv.length-1&&B.v!=null&&best.v!=null){const d=B.v+best.v,last=mv[mv.length-1],pw=gameWalkAt(mv.length-1),me=x=>{const[a,b]=sp(x);return isPass(x)?"한 수 쉼":`{${a}}${nm(pw[a])} → {${b}}`};
 const bad=last!=B.b&&d>=50&&B.b;
 const now=ev(S.me?best.v:-best.v);E.note=[last==B.b||d<=20?`방금 둔 ${me(last)}: 좋은 수입니다.`:d>=9000/2?`방금 둔 ${me(last)}: 승부가 바뀌는 큰 실수입니다. 추천은 ${me(B.b)}였습니다.`:`방금 둔 ${me(last)}: 추천보다 약 ${(d/100).toFixed(1)} 손해입니다${d>=100?" (큰 실수)":d>=50?" (실수)":""}. 추천은 ${me(B.b)}였습니다.`,`현재 평가는 ${now}입니다.`];if(bad){const pv=(best.pv||[]).filter(okM).slice(0,6);if(pv.length)E.note.push(...lineInfo(mv,pv));addErr(mv.slice(0,-1),last,d,pv)}}
@@ -218,7 +229,7 @@ save();draw()}}catch(x){E.msg="엔진을 불러오지 못했습니다. 새로고
 E.busy=0;if(S.g&&S.g!==G)turn();else if(S.g&&E.pend){const m=E.pend;E.pend=null;put(m)}}
 function gameWalkAt(k){const g=start();for(const m of S.g.mv.slice(0,k)){const[a,b]=sp(m);if(a!=b){g[b]=g[a];delete g[a]}}return g}
 function put(m){if(E.busy){E.pend=m;E.sel=null;E.hint=null;E.msg="";draw();return}S.g.mv.push(m);E.legal=[];E.sel=null;E.hint=null;save();draw();turn()}
-function reset(mv){E.pend=null;E.base=null;E.line=null;if(E.rv)E.rv.done=E.rv.done||0;E.legal=[];E.note=[];E.sel=null;E.hint=null;E.over="";E.msg="";S.g=mv?{mv}:null;draw();if(mv)turn()}
+function reset(mv){E.pend=null;E.base=null;E.ev=null;E.line=null;if(E.rv)E.rv.done=E.rv.done||0;E.legal=[];E.note=[];E.sel=null;E.hint=null;E.over="";E.msg="";S.g=mv?{mv}:null;draw();if(mv)turn()}
 $("play").onclick=()=>{if(!D)return;$("rvm").textContent="";const L=walk(999).L;reset(L.map(q=>q.n.m))};
 $("ex").onclick=()=>reset(null);$("new").onclick=()=>reset([]);
 $("un").onclick=()=>{let mv=S.g.mv.slice();do mv.pop();while(mv.length&&(mv.length%2==0)==!!S.me);reset(mv)};
