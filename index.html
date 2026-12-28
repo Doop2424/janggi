@@ -34,7 +34,7 @@ select{font:inherit;font-size:16px;font-weight:700;color:inherit;background:var(
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:560px;margin:8px auto 0}.two button{margin:0!important;font-size:14px}
 .fold>summary{list-style:none}.fold>summary::-webkit-details-marker{display:none}.fold>summary::before{content:"▸";margin-right:8px}.fold[open]>summary::before{content:"▾"}#kb{display:block;width:100%;border-color:var(--line);font-weight:700}#play{order:0}#sn2[hidden]{display:none}
 #rz{max-width:560px;margin:6px auto 10px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;line-height:1.5;min-height:92px;box-sizing:border-box}#rz b{display:block;font-size:15px}#rz ul{margin:2px 0 0;padding-left:18px}#rz li{margin:1px 0}
-#st{margin-top:10px}#pdp{margin-bottom:8px}
+#st{margin-top:10px}.rl{display:block;font-size:12.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rt{display:flex;align-items:center;gap:6px;margin:2px 0;font-size:13px;color:var(--sub)}.rt span{margin-right:auto}.rt button{min-width:34px;min-height:30px;padding:2px 8px;font-size:14px;border-color:var(--line)}.rt button.on{background:var(--on);color:var(--bg);border-color:var(--on)}#pdp{margin-bottom:8px}
 @media(min-width:860px){#rz{display:none}}@media(max-width:859px){#nw{display:none}}
 .pl small{display:block;margin-top:5px;font-size:13px;line-height:1.45;color:var(--sub)}#pn{grid-template-columns:1fr 1fr 1fr}#pn #lv{grid-column:1}#pn #ru{grid-column:2/4}#ud{grid-column:1/-1}
 </style>
@@ -42,7 +42,7 @@ select{font:inherit;font-size:16px;font-weight:700;color:inherit;background:var(
 <details class="fold" id="opt"><summary>설정 · 차림, 판 색, 소리, 진동</summary><div class="set"><button id="form"></button><button id="sk"></button><button id="so"></button><button id="hp"></button></div></details>
 <div id="bw"><canvas id="cv" role="img" aria-label="장기판"></canvas><svg id="bd" viewBox="0 0 372 418" aria-hidden="true"></svg></div>
 <div id="pdp" hidden></div>
-<div id="rz" aria-hidden="true"></div>
+<div id="rz"></div>
 <div class="nav" id="sn"><button id="rs">처음</button><button id="pv">이전</button><button id="nx">추천 수 두기</button><button id="play">여기서 직접 두기</button><button id="qz"></button><button id="kh" hidden>추천 수 보기</button></div>
 <div class="nav" id="pn" hidden><button id="un">무르기</button><button id="hi">힌트 보기</button><button id="ex">연구판으로</button><button id="ps">한 수 쉬기</button><button id="pd2">수읽기</button><button id="new">새로 시작</button><button id="lv"></button><button id="ru"></button></div>
 <div class="nav" id="rn" hidden><button id="rr">다시 풀기</button><button id="ra">정답 보기</button><button id="rnx">다음 문제</button><button id="rw">이유 보기</button><button id="rd">지우기</button><button id="rx">그만하기</button></div>
@@ -83,7 +83,7 @@ details{border-top:1px solid var(--rule);padding:12px 0;font-size:14px;color:var
 <p>평가 수치는 어떻게 나오나: 엔진은 한 자리를 볼 때 기물 점수만 세지 않고, 많은 대국 자리로 학습한 신경망(NNUE)에 판 전체의 기물 배치를 넣어 점수 하나를 얻습니다. 그다음 내 수와 상대 응수를 여러 수 앞까지 가지 쳐 보고, 서로 가장 좋은 수만 둔다고 했을 때 도달하는 자리의 점수를 지금 자리의 평가로 삼습니다. 승률은 이 점수를 정해진 식으로 환산한 추정값입니다(+1.00이면 약 59%, +3.00이면 약 75%). 실제 승패 통계가 아닙니다.</p>
 <p>가리고 맞히기: 켜면 연구 화면에서 내 차례의 후보 번호와 목록이 가려집니다. 판에서 기물과 갈 자리를 눌러 다음 수를 먼저 두어 보고, 후보에 있으면 그 수로 진행하고 없으면 후보와 이유가 나타납니다. 상대 차례는 가리지 않습니다. 기보 보기에서는 쓰지 않습니다.</p>
 <p>수읽기에서 고른 수 넣기: 연구 화면에서 수읽기 후보를 고른 뒤 '이 수를 연구판에 넣기'를 누르면 그 수와 예상 수순이 연구판 후보에 '내가 넣은 수'로 추가되고 그 수로 진행합니다. 이 기기에 저장되어 다음에 열어도 남고, '내가 넣은 수 지우기'로 그 대진에서 넣은 수를 모두 지웁니다. 직접 두기에서는 '이 수 두기'로 바로 둡니다.</p>
-<p>이유 보기: 휴대폰에서는 방금 둔 수와 그 이유가 판 바로 아래 상자에 나옵니다. 수읽기 후보, 힌트, 기보의 '추천 수 보기'에도 이유가 붙습니다. 이 이유는 그 자리의 합법 수를 따져 자동으로 만든 설명(잡기, 장군, 피하기, 지키기, 위협, 전개, 길 넓히기)이라, 엔진이 그 수를 고른 계산 전체를 담지는 못합니다.</p>
+<p>이유 보기: 휴대폰에서는 판 바로 아래 상자에 다음에 둘 후보의 이유가 두기 전에 나옵니다. 후보가 여럿이면 상자의 번호를 눌러 후보별 이유를 바꿔 볼 수 있고, 눌러도 수가 두어지지는 않습니다. 가리고 맞히기를 켠 내 차례에는 답이 보이지 않도록 방금 둔 수의 이유만 나옵니다. 수읽기 후보, 힌트, 기보의 '추천 수 보기'에도 이유가 붙습니다. 이 이유는 그 자리의 합법 수를 따져 자동으로 만든 설명(잡기, 장군, 피하기, 지키기, 위협, 전개, 길 넓히기)이라, 엔진이 그 수를 고른 계산 전체를 담지는 못합니다.</p>
 <p>수읽기 보기: 엔진이 지금 자리에서 몇 수 앞까지 읽는지, 유력한 후보 세 가지와 각 후보의 예상 수순을 보여줍니다. 엔진은 1수 앞, 2수 앞 식으로 점점 깊이 읽어 가며 평가를 고치는데, 그 과정에서 1순위가 바뀌면 그 내용도 적습니다. 살펴본 자리는 수십만 개지만 화면에는 가장 유력한 세 갈래만 나옵니다. 휴대폰은 PC보다 덜 깊이 읽습니다.</p>
 <p>놔보기: 지금 자리에서 초와 한의 수를 모두 직접 두어 봅니다. 둘 때마다 추천 수와 비교해 주고, 기록에는 남지 않습니다. '놔보기 끝내기'를 누르면 보던 자리로 돌아갑니다.</p>
 <p>진동 버튼을 켜면 수를 둘 때 휴대폰이 짧게 떨립니다. 기물을 잡는 수는 두 번 떨립니다. 안드로이드 휴대폰에서만 되고, 아이폰과 PC에서는 동작하지 않습니다.</p>
@@ -547,6 +547,11 @@ $("face").onchange=e=>{if(E.rv){S.me=E.rv.me0;E.rv=null;S.g=null}if(E.rp){S.me=E
 async function load(again){const k=key(),G=S.g;S.g=null;D=null;$("now").textContent="분석을 불러오는 중입니다";$("face").value=S.k;$("mine").value=S.f;
 try{const r=await fetch(k+".json");if(!r.ok)throw 0;const j=await r.json();if(k!=key())return;D=j;(UA[k]||[]).forEach(a=>uaPut(a.mv,a.line,a.v,a.d));S.p.length=Math.min(S.p.length,walk(999).L.length);if(again)reset([]);else if(G)reset(G.mv,G.id?G:undefined);else draw()}
 catch(e){if(k==key())$("now").textContent="분석 자료를 불러오지 못했습니다. 새로고침해 주세요."}}
-{const d0=draw;draw=function(){d0();$("rz").innerHTML="<b>"+$("now").innerHTML+"</b><ul>"+$("why").innerHTML+"</ul>"}}
+{const d0=draw,ST=/^기보 \d|^이 수를 둔 판|^엔진 추천과/;draw=function(){d0();const z=$("rz");
+if(!S.g&&D&&!E.qz){const w=walk(999),n=w.L.length,c=w.c;if(E.rzk!=n){E.rzk=n;E.rzi=0}
+if(c.length&&c.some(k=>k.r&&k.r.length)){const i=Math.min(E.rzi||0,c.length-1),k=c[i];
+z.innerHTML=(n?`<span class="rl">방금 ${$("now").innerHTML}</span>`:"")+`<div class="rt"><span>${n%2==0!=!!S.me?"내":"상대"} 차례 · 다음 ${c.length>1?"후보":"수"}의 이유</span>`+(c.length>1?c.slice(0,5).map((q,j)=>`<button data-z="${j}" class="${j==i?"on":""}" aria-label="${j+1}번 후보 이유">${j+1}</button>`).join(""):"")+`</div><b>${i+1}. ${mv(k,w.g[sp(k.m)[0]])}${k.v==null?"":" · "+ev(k.v)}</b><ul>`+(k.r||[]).filter(r=>!ST.test(r)).concat((k.r||[]).filter(r=>ST.test(r))).map(r=>`<li>${txt(r)}</li>`).join("")+"</ul>";return}}
+z.innerHTML="<b>"+$("now").innerHTML+"</b><ul>"+$("why").innerHTML+"</ul>"};
+$("rz").onclick=e=>{const q=e.target.closest("[data-z]");if(q){E.rzi=+q.dataset.z;draw()}}}
 load(false);cloud();
 }</script></body></html>
