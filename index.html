@@ -25,19 +25,29 @@ select{font:inherit;font-size:16px;font-weight:700;color:inherit;background:var(
 #bw{position:relative;max-width:560px;margin:8px auto}#cv{display:block;width:100%;aspect-ratio:372/418}#bd{position:absolute;inset:0;width:100%;height:100%}
 .nav{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:8px;max-width:560px;margin:auto}
 .nav button{border-color:var(--line)}#play{grid-column:1/-1;background:var(--han);color:var(--bg);font-weight:700;border:0}.nav[hidden]{display:none}#rvb{display:block;width:100%;max-width:560px;margin:8px auto 0;border-color:var(--line);font-weight:700}#rvb[hidden]{display:none}#pzb{display:block;width:100%;max-width:560px;margin:8px auto 0;border-color:var(--line);font-weight:700}#pzb[hidden]{display:none}#hb{display:block;width:100%;max-width:560px;margin:8px auto 0;border-color:var(--line);font-weight:700}#hs{max-width:560px;margin:8px auto 0;font-size:14px}#hs[hidden]{display:none}#bk{grid-template-columns:1fr 1fr;margin-top:8px}#bm{max-width:560px;margin:6px auto 0;font-size:14px}#bm:empty{display:none}.hc{display:flex;align-items:flex-end;gap:6px;height:96px;margin:8px 0 12px}.hc div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:12px}.hc i{display:block;width:100%;max-width:30px;background:var(--ink);border-radius:3px 3px 0 0}.hg{display:block;width:100%;text-align:left;margin:0 0 8px}.hg small{display:block;color:var(--sub)}#rvm{max-width:560px;margin:6px auto 0;font-size:14px}#rvm:empty{display:none}#rn{margin-top:0}#ru{grid-column:1/-1}#cl{max-width:560px;margin:6px auto 0;font-size:13px}#nx{background:var(--on);color:var(--bg);font-weight:700}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:560px;margin:0 auto 8px}.hd h1{margin:0}
+#side{border-color:var(--line);font-size:13px;line-height:1.3;padding:5px 14px;white-space:nowrap}#side b{font-weight:700;margin-left:6px}
+.set{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px}
+.fold{max-width:560px;margin:8px auto 0;border:1px solid var(--line);border-radius:10px;padding:0 12px}.fold>summary{min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:600;cursor:pointer}
+.fold[open]{padding-bottom:12px}.fold .nav{grid-template-columns:1fr 1fr 1fr}#more #hb,#more #kb{margin-top:8px}
+#sn{grid-template-columns:1fr 1fr 1.5fr}#play{grid-column:1/3}#qz{grid-column:3;font-size:13px;padding-left:4px;padding-right:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:560px;margin:8px auto 0}.two button{margin:0!important;font-size:14px}
+.fold>summary{list-style:none}.fold>summary::-webkit-details-marker{display:none}.fold>summary::before{content:"▸";margin-right:8px}.fold[open]>summary::before{content:"▾"}#kb{display:block;width:100%;border-color:var(--line);font-weight:700}#play{order:0}#sn2[hidden]{display:none}#pn{grid-template-columns:1fr 1fr 1fr}#pn #lv{grid-column:1}#pn #ru{grid-column:2/4}#ud{grid-column:1/-1}
 </style>
-<div class="left"><h1>장기 초반 연구판</h1>
-<div class="set"><button id="side"></button><button id="form"></button><button id="sk"></button><button id="so"></button><button id="hp"></button></div><label class="opp" for="mine">내 포진<select id="mine"></select></label><label class="opp" for="face">상대 포진<select id="face"></select></label><p id="mu" aria-live="polite"></p>
+<div class="left"><div class="hd"><h1>장기 초반 연구판</h1><button id="side"></button></div><label class="opp" for="mine">내 포진<select id="mine"></select></label><label class="opp" for="face">상대 포진<select id="face"></select></label><p id="mu" aria-live="polite"></p>
+<details class="fold" id="opt"><summary>설정 · 차림, 판 색, 소리, 진동</summary><div class="set"><button id="form"></button><button id="sk"></button><button id="so"></button><button id="hp"></button></div></details>
 <div id="bw"><canvas id="cv" role="img" aria-label="장기판"></canvas><svg id="bd" viewBox="0 0 372 418" aria-hidden="true"></svg></div>
 <div id="st"><div id="sp"></div><div id="wb"><i id="wc"></i></div><div id="wt"></div></div>
 <div id="pdp" hidden></div>
-<div class="nav" id="sn"><button id="rs">처음</button><button id="pv">이전</button><button id="nx">추천 수 두기</button><button id="b10">−10수</button><button id="f10">+10수</button><button id="end">끝까지 가기</button><button id="play">여기서 직접 두기</button><button id="qz"></button><button id="fr">놔보기</button><button id="pd">수읽기 보기</button><button id="kh" hidden>추천 수 보기</button><button id="ud" hidden>내가 넣은 수 지우기</button></div>
-<div class="nav" id="pn" hidden><button id="un">무르기</button><button id="ps">한 수 쉬기</button><button id="hi">힌트 보기</button><button id="pd2">수읽기 보기</button><button id="lv"></button><button id="new">새로 시작</button><button id="ex">연구판으로</button><button id="ru"></button></div>
+<div class="nav" id="sn"><button id="rs">처음</button><button id="pv">이전</button><button id="nx">추천 수 두기</button><button id="play">여기서 직접 두기</button><button id="qz"></button><button id="kh" hidden>추천 수 보기</button></div>
+<div class="nav" id="pn" hidden><button id="un">무르기</button><button id="hi">힌트 보기</button><button id="ex">연구판으로</button><button id="ps">한 수 쉬기</button><button id="pd2">수읽기</button><button id="new">새로 시작</button><button id="lv"></button><button id="ru"></button></div>
 <div class="nav" id="rn" hidden><button id="rr">다시 풀기</button><button id="ra">정답 보기</button><button id="rnx">다음 문제</button><button id="rw">이유 보기</button><button id="rd">지우기</button><button id="rx">그만하기</button></div>
-<button id="rvb"></button><button id="pzb"></button><p id="rvm" aria-live="polite"></p><p id="cl"></p>
+<div class="two"><button id="rvb"></button><button id="pzb"></button></div><p id="rvm" aria-live="polite"></p><p id="cl"></p>
+<details class="fold" id="more"><summary>더 보기 · 수읽기, 놔보기, 기보, 기록</summary>
+<div class="nav" id="sn2"><button id="pd">수읽기 보기</button><button id="fr">놔보기</button><button id="end">끝까지 가기</button><button id="b10">−10수</button><button id="f10">+10수</button><button id="ud" hidden>내가 넣은 수 지우기</button></div>
 <button id="hb"></button><div id="hs" hidden></div>
 <button id="kb"></button><div id="ks" hidden></div><input type="file" id="kf" hidden><p id="km" aria-live="polite"></p>
-<div class="nav" id="bk"><button id="bx">기록 내보내기</button><button id="bi">기록 가져오기</button></div><input type="file" id="bf" accept=".json,application/json" hidden><p id="bm" aria-live="polite"></p></div>
+<div class="nav" id="bk"><button id="bx">기록 내보내기</button><button id="bi">기록 가져오기</button></div><input type="file" id="bf" accept=".json,application/json" hidden><p id="bm" aria-live="polite"></p></details></div>
 <style>
 .right{padding:16px;max-width:680px}
 h2{font-size:18px;margin:0 0 6px;line-height:1.35}ul{margin:0 0 20px;padding-left:20px}li{margin:3px 0}
@@ -60,6 +70,7 @@ details{border-top:1px solid var(--rule);padding:12px 0;font-size:14px;color:var
 <div class="right"><div aria-live="polite"><h2 id="now">분석을 불러오는 중입니다</h2><ul id="why"></ul></div>
 <h2 id="ch"></h2><div id="cs"></div><h2 id="ph"></h2><div id="path"></div>
 <details><summary>읽는 법과 한계</summary>
+<p>화면 구성: 판 아래에는 자주 쓰는 버튼만 둡니다(처음·이전·추천 수 두기, 여기서 직접 두기, 가리고 맞히기, 내 실수 다시 풀기, 전술 문제). 차림·판 색·소리·진동은 '설정'에, 수읽기 보기·놔보기·끝까지 가기·지난 대국·기보 열기·기록 내보내기는 '더 보기'에 접혀 있습니다.</p>
 <p>대진 통계: 포진 선택 칸 아래의 숫자는 받은 기보 3,312판을 포진 모양으로 나눠 센 것입니다. 승률은 결과가 적힌 판에서 비김을 뺀 값이고, 30수 평가는 그 대진의 판들을 30수째에 엔진으로 평가한 평균입니다. 전체 평균은 초 승률 46%, 평가 초 +0.55입니다. 포진 분류는 프로그램이 기물 모양으로 나눈 것이고 아마 대국이 많이 섞여 있습니다.</p>
 <p>내 포진(귀마, 면상, 원앙마, 양귀마)의 수순은 실제 기보에서 나옵니다. 장기도사 자료실 기보 3,461판에서 그 포진을 둔 판(귀마 3,696판분, 면상 286판, 원앙마 633판, 양귀마 651판 — 한 판에서 양쪽이 모두 귀마면 두 번 셉니다)을 내 편과 상대 차림별로 묶어, 여러 판에서 둔 수를 갈래로 삼았습니다. 후보마다 '기보 몇 판 중 몇 판'이 표시됩니다. 수마다 그 수가 하는 일, 그 수를 둔 판의 승패, 엔진 추천과의 차이, 엔진이 보는 다음 진행을 적었습니다. 엔진이 1.5 넘게 손해로 보는 수는 가장 많이 둔 수가 아니면 뺐고, 기보가 끝난 뒤는 엔진이 이어 둡니다. 원앙마는 마상상마, 양귀마는 상마마상 차림에서 시작합니다. '귀마 (엔진 수순)'은 예전처럼 엔진 추천만으로 만든 수순입니다.</p>
 <p>기보 열기: 장기도사 기보 파일(.gib)을 고르면 이 기기 안에서만 읽어 한 수씩 볼 수 있습니다. 파일은 어디에도 올라가지 않고, 마지막에 연 파일은 이 기기에 남습니다. 기보를 보다가 '추천 수 보기'를 누르면 그 자리의 엔진 추천과 평가가 나옵니다.</p>
@@ -163,7 +174,7 @@ $("bd").innerHTML=hit;render(h);
 const u0=L[n-1],v=S.g?E.ev:E.kh&&E.kh.k==n&&E.kh.v!=null?E.kh.v:u0&&u0.n.v!=null?u0.n.v:c[0]&&c[0].v!=null?c[0].v:null,w=v==null?50:wp(v);
 $("sp").innerHTML=`기물 점수: <b class="C">초 ${pc}점</b> · <b class="H">한 ${ph}점</b> (한은 덤 1.5점 포함)`;$("wc").style.width=w+"%";
 $("wt").innerHTML=v==null?(E.rv&&E.rv.pz?"":!S.g&&E.rp&&E.rp.kb?"추정 승률: '추천 수 보기'를 누르면 나옵니다":"추정 승률: 계산 중"):`추정 승률: <b class="C">초 ${w}%</b> · <b class="H">한 ${100-w}%</b> (평가 ${ev(v)})`}
-$("sn").hidden=!!S.g;$("pn").hidden=!S.g||!!E.rv;$("rn").hidden=!E.rv;$("rw").hidden=$("rd").hidden=!!(E.rv&&E.rv.pz);$("rvb").hidden=!!E.rv;$("rvb").textContent=EL.length?`내 실수 다시 풀기 (${EL.length}문제)`:"내 실수 다시 풀기 (아직 없음)";$("lv").textContent="상대: "+LV[S.lv][0];$("ru").textContent="규칙: "+RULE[S.rule];
+$("sn").hidden=$("sn2").hidden=!!S.g;if(E.rp&&!E.mo){E.mo=1;$("more").open=true}if(!E.rp)E.mo=0;$("pn").hidden=!S.g||!!E.rv;$("rn").hidden=!E.rv;$("rw").hidden=$("rd").hidden=!!(E.rv&&E.rv.pz);$("rvb").hidden=!!E.rv;$("rvb").textContent=EL.length?`내 실수 다시 풀기 (${EL.length}문제)`:"내 실수 다시 풀기 (아직 없음)";$("lv").textContent="상대: "+LV[S.lv][0];$("ru").textContent="규칙: "+RULE[S.rule];
 const u=L[n-1];$("now").innerHTML=u?`${n}수 <span class="${u.pc<"a"?"C":"H"}">${u.pc<"a"?"초":"한"}</span> ${mv(u.n,u.pc)}${u.n.v!=null?" · "+ev(u.n.v):""}`:"첫수를 골라 보세요";
 $("why").innerHTML=u?u.n.r.map(r=>`<li>${txt(r)}</li>`).join(""):"<li>판의 번호나 아래 후보를 누르면 그 수로 진행합니다.</li>";
 if(!S.g&&E.kh&&E.kh.k==n)$("why").innerHTML+=khText(g,c).map(t=>`<li>${txt(t)}</li>`).join("");
@@ -464,6 +475,7 @@ if(q&&(q<"a")==(n%2==0)){E.qs=E.qs==t?null:t;draw();return}if(!E.qs)return;const
 if(i>=0){E.qm={k:n+1,msg:i?`맞았습니다. 기보·분석의 ${i+1}번 후보입니다. 이전으로 돌아가면 1번 후보도 볼 수 있습니다.`:"맞았습니다. 1번 후보입니다."};go(i)}
 else{E.qr={k:n,msg:"후보에 없는 수입니다. 아래 후보와 이유를 읽어 보세요."};draw()}return}
 if(S.g){const z=e.target.closest("[data-t]");if(z)tap(z.dataset.t);return}const q=e.target.closest("[data-i]");if(q)go(+q.dataset.i)};
+try{$("more").open=localStorage.getItem("gwima_more")=="1"}catch(e){}$("more").ontoggle=()=>{try{localStorage.setItem("gwima_more",$("more").open?"1":"0")}catch(e){}};
 $("qz").onclick=()=>{S.q=S.q?0:1;E.qs=null;E.qr=null;E.qm=null;if(D)draw();else save()};
 $("cs").onclick=e=>{if(e.target.id=="qa"){E.qr={k:walk(999).L.length,msg:""};E.qs=null;draw();return}const q=e.target.closest("[data-i]");if(q)go(+q.dataset.i)};
 $("path").onclick=e=>{const q=e.target.closest("[data-k]");if(q&&!S.g){S.p.length=+q.dataset.k;draw()}};
