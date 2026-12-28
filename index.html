@@ -31,7 +31,7 @@ select{font:inherit;font-size:16px;font-weight:700;color:inherit;background:var(
 <div id="bw"><canvas id="cv" role="img" aria-label="장기판"></canvas><svg id="bd" viewBox="0 0 372 418" aria-hidden="true"></svg></div>
 <div id="st"><div id="sp"></div><div id="wb"><i id="wc"></i></div><div id="wt"></div></div>
 <div id="pdp" hidden></div>
-<div class="nav" id="sn"><button id="rs">처음</button><button id="pv">이전</button><button id="nx">추천 수 두기</button><button id="b10">−10수</button><button id="f10">+10수</button><button id="end">끝까지 가기</button><button id="play">여기서 직접 두기</button><button id="fr">놔보기</button><button id="pd">수읽기 보기</button><button id="kh" hidden>추천 수 보기</button></div>
+<div class="nav" id="sn"><button id="rs">처음</button><button id="pv">이전</button><button id="nx">추천 수 두기</button><button id="b10">−10수</button><button id="f10">+10수</button><button id="end">끝까지 가기</button><button id="play">여기서 직접 두기</button><button id="fr">놔보기</button><button id="pd">수읽기 보기</button><button id="kh" hidden>추천 수 보기</button><button id="ud" hidden>내가 넣은 수 지우기</button></div>
 <div class="nav" id="pn" hidden><button id="un">무르기</button><button id="ps">한 수 쉬기</button><button id="hi">힌트 보기</button><button id="pd2">수읽기 보기</button><button id="lv"></button><button id="new">새로 시작</button><button id="ex">연구판으로</button><button id="ru"></button></div>
 <div class="nav" id="rn" hidden><button id="rr">다시 풀기</button><button id="ra">정답 보기</button><button id="rnx">다음 문제</button><button id="rw">이유 보기</button><button id="rd">지우기</button><button id="rx">그만하기</button></div>
 <button id="rvb"></button><button id="pzb"></button><p id="rvm" aria-live="polite"></p><p id="cl"></p>
@@ -64,6 +64,7 @@ details{border-top:1px solid var(--rule);padding:12px 0;font-size:14px;color:var
 <p>기보 열기: 장기도사 기보 파일(.gib)을 고르면 이 기기 안에서만 읽어 한 수씩 볼 수 있습니다. 파일은 어디에도 올라가지 않고, 마지막에 연 파일은 이 기기에 남습니다. 기보를 보다가 '추천 수 보기'를 누르면 그 자리의 엔진 추천과 평가가 나옵니다.</p>
 <p>기보 채점: 기보 목록의 '모두 채점'이나 보는 판의 '이 판 채점'을 누르면 수마다 엔진 평가를 붙이고, 판별로 한 수 평균 손해를 냅니다. 낮을수록 잘 둔 판이고, '잘 둔 판부터'로 줄을 세울 수 있습니다. 한 수에 0.12초씩만 읽는 빠른 채점이라 판끼리 비교하는 용도이며, 승부가 크게 기운 뒤의 수는 계산에서 뺍니다.</p>
 <p>평가 수치는 어떻게 나오나: 엔진은 한 자리를 볼 때 기물 점수만 세지 않고, 많은 대국 자리로 학습한 신경망(NNUE)에 판 전체의 기물 배치를 넣어 점수 하나를 얻습니다. 그다음 내 수와 상대 응수를 여러 수 앞까지 가지 쳐 보고, 서로 가장 좋은 수만 둔다고 했을 때 도달하는 자리의 점수를 지금 자리의 평가로 삼습니다. 승률은 이 점수를 정해진 식으로 환산한 추정값입니다(+1.00이면 약 59%, +3.00이면 약 75%). 실제 승패 통계가 아닙니다.</p>
+<p>수읽기에서 고른 수 넣기: 연구 화면에서 수읽기 후보를 고른 뒤 '이 수를 연구판에 넣기'를 누르면 그 수와 예상 수순이 연구판 후보에 '내가 넣은 수'로 추가되고 그 수로 진행합니다. 이 기기에 저장되어 다음에 열어도 남고, '내가 넣은 수 지우기'로 그 대진에서 넣은 수를 모두 지웁니다. 직접 두기에서는 '이 수 두기'로 바로 둡니다.</p>
 <p>수읽기 보기: 엔진이 지금 자리에서 몇 수 앞까지 읽는지, 유력한 후보 세 가지와 각 후보의 예상 수순을 보여줍니다. 엔진은 1수 앞, 2수 앞 식으로 점점 깊이 읽어 가며 평가를 고치는데, 그 과정에서 1순위가 바뀌면 그 내용도 적습니다. 살펴본 자리는 수십만 개지만 화면에는 가장 유력한 세 갈래만 나옵니다. 휴대폰은 PC보다 덜 깊이 읽습니다.</p>
 <p>놔보기: 지금 자리에서 초와 한의 수를 모두 직접 두어 봅니다. 둘 때마다 추천 수와 비교해 주고, 기록에는 남지 않습니다. '놔보기 끝내기'를 누르면 보던 자리로 돌아갑니다.</p>
 <p>진동 버튼을 켜면 수를 둘 때 휴대폰이 짧게 떨립니다. 기물을 잡는 수는 두 번 떨립니다. 안드로이드 휴대폰에서만 되고, 아이폰과 PC에서는 동작하지 않습니다.</p>
@@ -161,13 +162,13 @@ $("sn").hidden=!!S.g;$("pn").hidden=!S.g||!!E.rv;$("rn").hidden=!E.rv;$("rw").hi
 const u=L[n-1];$("now").innerHTML=u?`${n}수 <span class="${u.pc<"a"?"C":"H"}">${u.pc<"a"?"초":"한"}</span> ${mv(u.n,u.pc)}${u.n.v!=null?" · "+ev(u.n.v):""}`:"첫수를 골라 보세요";
 $("why").innerHTML=u?u.n.r.map(r=>`<li>${txt(r)}</li>`).join(""):"<li>판의 번호나 아래 후보를 누르면 그 수로 진행합니다.</li>";
 if(!S.g&&E.kh&&E.kh.k==n)$("why").innerHTML+=khText(g,c).map(t=>`<li>${txt(t)}</li>`).join("");
-$("kh").hidden=!E.rp;$("ex").textContent=S.g&&S.g.free?"놔보기 끝내기":"연구판으로";for(const i of["lv","new","ru"])$(i).hidden=!!(S.g&&S.g.free);
+$("kh").hidden=!E.rp;$("ud").hidden=!!E.rp||!(UA[key()]||[]).length;$("ex").textContent=S.g&&S.g.free?"놔보기 끝내기":"연구판으로";for(const i of["lv","new","ru"])$(i).hidden=!!(S.g&&S.g.free);
 if(S.g){const my=S.g.free||(n%2==0)!=!!S.me;
 $("now").innerHTML=esc(E.over||E.msg||(S.g.free?`놔보기 · ${n%2?"한":"초"} 차례 · 둘 기물을 누르세요`:my?`${S.rule&&!E.rv&&facing(g)?"빅장입니다. 풀지 않으면 대국이 끝납니다 · ":""}내 차례 (${n%2?"한":"초"}) · 둘 기물을 누르세요`:"상대가 생각하는 중입니다"));
 $("why").innerHTML=(E.note.length?E.note:["기물을 누르면 갈 수 있는 자리가 표시됩니다."]).map(t=>`<li>${txt(t)}</li>`).join("");$("ch").textContent="";$("cs").innerHTML=""}
 const cho=n%2==0,mine=cho!=!!S.me;
 if(!S.g)$("ch").textContent=E.rp&&c.length?`${E.rp.kb?"기보 보기":"지난 대국 다시 보기"} · ${n}/${E.rp.mv.length}수`:c.length?`${mine?"내":"상대"} 차례 (${cho?"초":"한"}) · 후보 ${c.length}개`:n&&L[n-1].n.end||`여기까지 ${n}수입니다. 이전이나 처음을 눌러 다른 수를 골라 보세요`;
-if(!S.g)$("cs").innerHTML=c.map((k,i)=>`<button class="c" data-i="${i}"><span><b>${i+1}. ${mv(k,g[sp(k.m)[0]])}</b><i>${k.rp?"실제로 둔 수":k.bk?`기보 ${k.bk[0]}/${k.bk[1]}판`:k.v==null?"이어지는 수":k.st==2?"내 포진을 짜는 수":k.st?"상대의 포진 수":k.e||k.a?"엔진끼리 이어 둔 수":i==0?"추천":"추천보다 −"+(Math.max(0,k.g)/100).toFixed(2)}</i><em class="${k.v>0?"C":"H"}">${ev(k.v)}${k.v==null?"":" · "+Math.max(wp(k.v),100-wp(k.v))+"%"}</em></span><small>${txt(k.r[0])}</small></button>`).join("");
+if(!S.g)$("cs").innerHTML=c.map((k,i)=>`<button class="c" data-i="${i}"><span><b>${i+1}. ${mv(k,g[sp(k.m)[0]])}</b><i>${k.u?"내가 넣은 수 (수읽기)":k.rp?"실제로 둔 수":k.bk?`기보 ${k.bk[0]}/${k.bk[1]}판`:k.v==null?"이어지는 수":k.st==2?"내 포진을 짜는 수":k.st?"상대의 포진 수":k.e||k.a?"엔진끼리 이어 둔 수":i==0?"추천":"추천보다 −"+(Math.max(0,k.g)/100).toFixed(2)}</i><em class="${k.v>0?"C":"H"}">${ev(k.v)}${k.v==null?"":" · "+Math.max(wp(k.v),100-wp(k.v))+"%"}</em></span><small>${txt(k.r[0])}</small></button>`).join("");
 $("ph").textContent=n?n>24?"최근 24수":"지금까지 둔 수":"";$("path").innerHTML=L.map((q,i)=>`<button data-k="${i+1}" class="${q.pc<"a"?"C":"H"}">${i+1}. ${mv(q.n,q.pc)}</button>`).slice(-24).join("");
 $("mu").innerHTML=muText();$("side").innerHTML="내 편<b>"+(S.me?"한":"초")+"</b>";$("form").innerHTML="내 차림<b>"+form()+"</b>";$("so").innerHTML="소리<b>"+(S.snd?"켬":"끔")+"</b>";$("hp").innerHTML="진동<b>"+(S.hap?"켬":"끔")+"</b>";$("sk").innerHTML="판 색<b>"+(S.skin==null?"자동":S.skin?"어둡게":"밝게")+"</b>";$("face").value=S.k;$("mine").value=S.f;
 for(const i of["nx","f10","end"])$(i).style.visibility=c.length?"":"hidden";
@@ -317,6 +318,12 @@ const ca=h["초포진"]||h["초차림"],ha=h["한포진"]||h["한차림"],all=Ob
 for(const c of cs){for(const q of hs){const b=`${q.toLowerCase()}/4k4/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/4K4/${c}`,r=gibMoves(tok,b);if(!best||r.mv.length>best.mv.length)best={b,...r};if(r.bad<0)break}if(best&&best.bad<0)break}
 if(!best||!best.mv.length)continue;const cut=s=>String(s||"").slice(0,40);
 out.push({t:cut(h["대회명"]),rd:cut(h["회전"]),dt:cut(h["대국일자"]),cp:cut(h["초대국자"]),hp:cut(h["한대국자"]),res:cut(h["대국결과"]),b:best.b,mv:best.mv,bad:best.bad})}return out}
+// 수읽기에서 고른 수를 연구판 수순에 넣는다. 이 기기에 저장하고, 세트를 다시 불러올 때 덧붙인다.
+const UA=(()=>{try{return JSON.parse(localStorage.getItem("gwima_add")||"{}")||{}}catch(e){return{}}})();
+function uaSave(){try{localStorage.setItem("gwima_add",JSON.stringify(UA))}catch(e){}}
+function uaPut(mv,line,v,d){let c=D.t,p=[],first=null;for(const m of mv){const i=c.findIndex(n=>n.m==m);if(i<0)return null;p.push(i);c=c[i].c||(c[i].c=[])}
+line.forEach((m,j)=>{let i=c.findIndex(n=>n.m==m);if(i<0){c.push({m,v,u:1,r:[j?`수읽기에서 예상한 다음 수입니다 (${d}수 앞까지 읽은 평가).`:`수읽기 보기에서 직접 넣은 수입니다 (${d}수 앞까지 읽은 평가).`],c:[]});i=c.length-1}if(!j)first=i;c=c[i].c||(c[i].c=[])});return p.concat(first)}
+$("ud").onclick=()=>{delete UA[key()];uaSave();E.pd=null;S.p=[];load(false)};
 // 수읽기 보기: 엔진이 점점 깊이 읽어 가는 과정을 그대로 받아, 유력한 후보 3개와 각 후보의 예상 수순을 보여준다.
 function askStream(cmd,on){return new Promise((ok,no)=>{E.w.onmessage=e=>{const m=e.data;if(m.line!=null)on(m.line);else if(m.error)no(m.error);else ok()};E.w.onerror=e=>no(e.message);E.w.postMessage(cmd)})}
 function pdHtml(P,g){const cho=v=>P.k%2?-v:v,me=(P.k%2==0)!=!!S.me,num="①②③";
@@ -327,7 +334,7 @@ h+=`<button class="pl${i-1==P.sel?" on":""}" data-l="${i-1}"><b>${num[i-1]} 후�
 const hs=P.hist.filter((x,i,a)=>!i||a[i-1].m!=x.m);if(hs.length>1)h+=`<p>깊이 읽을수록 바뀐 1순위: ${hs.map(x=>`${x.d}수 앞 ${txt(mvName(g,x.m))}`).join(" → ")}</p>`;
 else if(P.done&&hs.length)h+=`<p>읽는 내내 1순위가 바뀌지 않았습니다.</p>`;
 h+=`<p>짙은 칸은 지금 둘 차례(${P.k%2?"한":"초"})의 수, 옅은 칸은 그에 대한 응수입니다. 후보를 누르면 그 수순이 판에 번호로 그려집니다.</p>`;
-return h+`<div class="nav"><button data-a="s">수순 짧게</button><button data-a="l">수순 길게</button><button data-a="m"${P.done?"":" disabled"}>더 깊이 읽기</button><button data-a="f"${P.done?"":" disabled"}>이 수순 놔보기</button><button data-a="x">닫기</button></div>`}
+return h+`<div class="nav"><button data-a="s">수순 짧게</button><button data-a="l">수순 길게</button><button data-a="m"${P.done?"":" disabled"}>더 깊이 읽기</button>${S.g||!E.rp?`<button data-a="a"${P.done?"":" disabled"}>${S.g?"이 수 두기":"이 수를 연구판에 넣기"}</button>`:""}<button data-a="f"${P.done?"":" disabled"}>이 수순 놔보기</button><button data-a="x">닫기</button></div>`}
 async function ponder(ms){if(E.kg){$("km").textContent="채점 중에는 쓸 수 없습니다. 채점을 멈춘 뒤 눌러 주세요.";return}if(!D||E.rv||E.pdw)return;E.pdw=1;for(let i=0;i<60&&E.busy;i++)await new Promise(r=>setTimeout(r,100));E.pdw=0;if(E.busy||E.rv)return;const mv=S.g?S.g.mv.slice():walk(999).L.map(q=>q.n.m),k=mv.length,P={k,mv,lines:{},hist:[],sel:0,len:4,depth:0,nodes:0,done:0,ms};E.pd=P;E.busy=1;P.msg="엔진을 준비하는 중입니다 (처음에는 조금 걸립니다)";draw();let last=0;
 try{await boot();E.msg="";P.msg="";await askStream({cmd:"setoption name Skill Level value 20\nsetoption name MultiPV value 3\n"+posi(mv)+`go movetime ${ms}\n`},l=>{const t=l.split(" ");if(t[0]!="info"||/bound/.test(l))return;const g=x=>{const i=t.indexOf(x);return i>0?t[i+1]:null},si=t.indexOf("score"),pi=t.indexOf("pv");if(si<0||pi<0)return;
 const mp=+(g("multipv")||1),v=t[si+1]=="mate"?(+t[si+2]>0?9999:-9999):+t[si+2],pv=t.slice(pi+1).filter(okM);if(!pv.length||mp>3)return;P.lines[mp]={v,pv};P.depth=Math.max(P.depth,+g("depth")||0);P.sel_=+g("seldepth")||P.sel_;P.nodes=+g("nodes")||P.nodes;
@@ -338,6 +345,8 @@ P.done=1;E.busy=0;if(S.g&&E.pend){const m=E.pend;E.pend=null;put(m)}else draw()}
 $("pd").onclick=$("pd2").onclick=()=>ponder(4000);
 $("pdp").onclick=e=>{const P=E.pd;if(!P)return;const l=e.target.closest("[data-l]");if(l){P.sel=+l.dataset.l;draw();return}const b=e.target.closest("[data-a]");if(!b||b.disabled)return;const a=b.dataset.a;
 if(a=="x"){E.pd=null;draw()}else if(a=="s"){P.len=Math.max(1,P.len-1);draw()}else if(a=="l"){P.len=Math.min(6,P.len+1);draw()}else if(a=="m"){E.pd=null;ponder(Math.min((P.ms||4000)*2.5,25000))}
+else if(a=="a"){const ln=P.lines[P.sel+1];if(!ln||E.busy||E.rv)return;if(S.g){E.pd=null;put(ln.pv[0]);return}if(E.rp)return;
+const k=key(),it={mv:P.mv,line:ln.pv.slice(0,6),v:P.k%2?-ln.v:ln.v,d:P.depth},path=uaPut(it.mv,it.line,it.v,it.d);if(!path)return;(UA[k]=UA[k]||[]).push(it);uaSave();S.p=path;E.pd=null;draw()}
 else if(a=="f"){const ln=P.lines[P.sel+1];if(!ln||E.busy||E.rv)return;E.pd=null;$("rvm").textContent="";reset(P.mv.concat(ln.pv.slice(0,P.len)),{...newMeta(P.mv.length),free:1,k0:P.mv.length})}};
 // 기보 채점: 자리마다 엔진 평가를 구해 x.e(초 기준, 둔 수의 개수별)와 x.bm(그 자리의 추천 수)에 담는다. 한 수의 손해 = 두기 전과 둔 뒤 평가의 차이.
 function kbLs(x){if(!x.e)return[];const o=[];for(let k=0;k<x.mv.length;k++){const a=x.e[k],b=x.e[k+1];if(a==null||b==null||Math.abs(a)>=600)continue;o.push([k,Math.max(0,Math.min(k%2?b-a:a-b,500))])}return o}
@@ -466,7 +475,7 @@ $("mine").innerHTML=FM.map(q=>`<option value="${q[0]}">${q[1]}</option>`).join("
 $("mine").onchange=e=>{if(E.rv){S.me=E.rv.me0;E.rv=null;S.g=null}if(E.rp){S.me=E.me0;E.rp=null}S.f=e.target.value;S.k=S.f=="g"?"gd":"gs";fillFace();S.p=[];load(!!S.g)};
 $("face").onchange=e=>{if(E.rv){S.me=E.rv.me0;E.rv=null;S.g=null}if(E.rp){S.me=E.me0;E.rp=null}S.k=e.target.value;S.p=[];load(!!S.g)};
 async function load(again){const k=key(),G=S.g;S.g=null;D=null;$("now").textContent="분석을 불러오는 중입니다";$("face").value=S.k;$("mine").value=S.f;
-try{const r=await fetch(k+".json");if(!r.ok)throw 0;const j=await r.json();if(k!=key())return;D=j;S.p.length=Math.min(S.p.length,walk(999).L.length);if(again)reset([]);else if(G)reset(G.mv,G.id?G:undefined);else draw()}
+try{const r=await fetch(k+".json");if(!r.ok)throw 0;const j=await r.json();if(k!=key())return;D=j;(UA[k]||[]).forEach(a=>uaPut(a.mv,a.line,a.v,a.d));S.p.length=Math.min(S.p.length,walk(999).L.length);if(again)reset([]);else if(G)reset(G.mv,G.id?G:undefined);else draw()}
 catch(e){if(k==key())$("now").textContent="분석 자료를 불러오지 못했습니다. 새로고침해 주세요."}}
 load(false);cloud();
 }</script></body></html>
