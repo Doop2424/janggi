@@ -54,7 +54,7 @@ details{border-top:1px solid var(--rule);padding:12px 0;font-size:14px;color:var
 <h2 id="ch"></h2><div id="cs"></div><h2 id="ph"></h2><div id="path"></div>
 <details><summary>읽는 법과 한계</summary>
 <p>대진 통계: 포진 선택 칸 아래의 숫자는 받은 기보 3,312판을 포진 모양으로 나눠 센 것입니다. 승률은 결과가 적힌 판에서 비김을 뺀 값이고, 30수 평가는 그 대진의 판들을 30수째에 엔진으로 평가한 평균입니다. 전체 평균은 초 승률 46%, 평가 초 +0.55입니다. 포진 분류는 프로그램이 기물 모양으로 나눈 것이고 아마 대국이 많이 섞여 있습니다.</p>
-<p>내 포진을 면상, 원앙마, 양귀마로 고르면 수순이 실제 기보에서 나옵니다. 장기도사 자료실 기보 3,461판에서 그 포진을 둔 판(면상 286판, 원앙마 633판, 양귀마 651판)을 내 편과 상대 차림별로 묶어, 여러 판에서 둔 수를 갈래로 삼았습니다. 후보마다 '기보 몇 판 중 몇 판'이 표시되고, 수마다 엔진 평가가 붙습니다. 엔진이 1.5 넘게 손해로 보는 수는 가장 많이 둔 수가 아니면 뺐고, 기보가 끝난 뒤는 엔진이 이어 둡니다. 원앙마는 마상상마, 양귀마는 상마마상 차림에서 시작합니다.</p>
+<p>내 포진(귀마, 면상, 원앙마, 양귀마)의 수순은 실제 기보에서 나옵니다. 장기도사 자료실 기보 3,461판에서 그 포진을 둔 판(귀마 3,696판분, 면상 286판, 원앙마 633판, 양귀마 651판 — 한 판에서 양쪽이 모두 귀마면 두 번 셉니다)을 내 편과 상대 차림별로 묶어, 여러 판에서 둔 수를 갈래로 삼았습니다. 후보마다 '기보 몇 판 중 몇 판'이 표시됩니다. 수마다 그 수가 하는 일, 그 수를 둔 판의 승패, 엔진 추천과의 차이, 엔진이 보는 다음 진행을 적었습니다. 엔진이 1.5 넘게 손해로 보는 수는 가장 많이 둔 수가 아니면 뺐고, 기보가 끝난 뒤는 엔진이 이어 둡니다. 원앙마는 마상상마, 양귀마는 상마마상 차림에서 시작합니다. '귀마 (엔진 수순)'은 예전처럼 엔진 추천만으로 만든 수순입니다.</p>
 <p>기보 열기: 장기도사 기보 파일(.gib)을 고르면 이 기기 안에서만 읽어 한 수씩 볼 수 있습니다. 파일은 어디에도 올라가지 않고, 마지막에 연 파일은 이 기기에 남습니다. 기보를 보다가 '추천 수 보기'를 누르면 그 자리의 엔진 추천과 평가가 나옵니다.</p>
 <p>기보 채점: 기보 목록의 '모두 채점'이나 보는 판의 '이 판 채점'을 누르면 수마다 엔진 평가를 붙이고, 판별로 한 수 평균 손해를 냅니다. 낮을수록 잘 둔 판이고, '잘 둔 판부터'로 줄을 세울 수 있습니다. 한 수에 0.12초씩만 읽는 빠른 채점이라 판끼리 비교하는 용도이며, 승부가 크게 기운 뒤의 수는 계산에서 뺍니다.</p>
 <p>놔보기: 지금 자리에서 초와 한의 수를 모두 직접 두어 봅니다. 둘 때마다 추천 수와 비교해 주고, 기록에는 남지 않습니다. '놔보기 끝내기'를 누르면 보던 자리로 돌아갑니다.</p>
@@ -88,10 +88,10 @@ const PAL=[{wood:"#e8bd74",line:"#5b3a12",pc:"#fff3d6",ink:"#23180a",bg:"#ffffff
 const $=i=>document.getElementById(i),HJ={r:"車",n:"馬",b:"象",a:"士",c:"包",p:"卒",k:"楚"},HN={p:"兵",k:"漢"},NM={r:"차",n:"마",b:"상",a:"사",c:"포",p:"졸",k:"궁"};
 const LV=[["쉬움",200,-8],["보통",500,6],["강함",2000,20]];
 const OP=[["gd","귀마 (상이 엇갈림)"],["gs","귀마 (상이 마주봄)"],["wo","원앙마로 짤 때 (마상상마)"],["md","면상으로 짤 때 (상이 엇갈림)"],["ms","면상으로 짤 때 (상이 마주봄)"],["an","마상상마, 추천 진행"],["ba","상마마상, 추천 진행"]];
-const FM=[["g","귀마"],["m","면상"],["w","원앙마"],["y","양귀마"]],SUB={gs:"상이 마주보는 차림 (기보 가장 많음)",gd:"상이 엇갈리는 차림",an:"마상상마 차림 (원앙마 계열)",ba:"상마마상 차림 (양귀마 계열)"},SUB2={gs:"귀마 차림 (마상마상·상마상마)",an:"마상상마 차림 (원앙마 계열)",ba:"상마마상 차림 (양귀마 계열)"};
-const ops=()=>S.f=="g"?OP:Object.entries(S.f=="m"?SUB:SUB2);
+const FM=[["k","귀마"],["m","면상"],["w","원앙마"],["y","양귀마"],["g","귀마 (엔진 수순)"]],SUB3={gs:"귀마 (상이 마주봄, 기보 가장 많음)",gd:"귀마 (상이 엇갈림)",ms:"상대가 면상으로 짤 때",an:"마상상마 차림 (원앙마 계열)",ba:"상마마상 차림 (양귀마 계열)"},SUB={gs:"상이 마주보는 차림 (기보 가장 많음)",gd:"상이 엇갈리는 차림",an:"마상상마 차림 (원앙마 계열)",ba:"상마마상 차림 (양귀마 계열)"},SUB2={gs:"귀마 차림 (마상마상·상마상마)",an:"마상상마 차림 (원앙마 계열)",ba:"상마마상 차림 (양귀마 계열)"};
+const ops=()=>S.f=="g"?OP:Object.entries(S.f=="k"?SUB3:S.f=="m"?SUB:SUB2);
 const key=()=>S.f!="g"?S.f+"_"+S.k+S.me:S.k[0]=="g"?S.k:S.k+S.me;
-let D=null,S={f:"g",k:"gd",me:0,mir:0,p:[],g:null,lv:1,rule:0,skin:null,snd:1,hap:1},E={w:null,busy:0,legal:[],sel:null,msg:"",hint:null,base:null,over:"",note:[]};
+let D=null,S={f:"k",kb2:1,k:"gs",me:0,mir:0,p:[],g:null,lv:1,rule:0,skin:null,snd:1,hap:1},E={w:null,busy:0,legal:[],sel:null,msg:"",hint:null,base:null,over:"",note:[]};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),sp=m=>m.match(/[a-i]\d+/g);
 const xy=t=>[t.charCodeAt(0)-97,+t.slice(1)],mx=x=>S.mir?8-x:x;
 const nt=t=>{const[x,r]=xy(t);return""+(11-r)%10+(mx(x)+1)};
@@ -420,10 +420,10 @@ $("so").onclick=()=>{S.snd=S.snd?0:1;if(S.snd)snd(false);if(D)draw();else save()
 $("sk").onclick=()=>{S.skin=S.skin==null?0:S.skin==0?1:null;if(D)draw();else save()};
 const roBoard=new ResizeObserver(()=>{if(lastH)render(lastH)});roBoard.observe($("cv"));matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(lastH)render(lastH)});
 addEventListener("keydown",e=>{if(!D||S.g)return;if(e.key=="ArrowRight")go(0);if(e.key=="ArrowLeft")back()});
-try{const o=JSON.parse(localStorage.getItem("gwima"));if(o&&Array.isArray(o.p))S={f:FM.some(q=>q[0]==o.f)?o.f:"g",k:OP.some(q=>q[0]==o.k)?o.k:o.d?"gs":"gd",me:o.me?1:0,mir:o.mir?1:0,p:o.p,lv:[0,1,2].includes(o.lv)?o.lv:1,rule:[0,1,2].includes(o.rule)?o.rule:0,skin:[0,1].includes(o.skin)?o.skin:null,snd:o.snd===0?0:1,hap:o.hap===0?0:1,g:o.g&&Array.isArray(o.g.mv)?{...(o.g.free?{free:1,k0:+o.g.k0||0}:{}),mv:o.g.mv,id:+o.g.id||Date.now(),t:+o.g.t||Date.now(),n0:+o.g.n0||0,ls:Array.isArray(o.g.ls)?o.g.ls.filter(x=>Array.isArray(x)&&x.length==2):[],es:o.g.es&&typeof o.g.es=="object"?o.g.es:{}}:null}}catch(e){}
+try{const o=JSON.parse(localStorage.getItem("gwima"));if(o&&Array.isArray(o.p))S={f:FM.some(q=>q[0]==o.f)&&(o.kb2||o.f!="g")?o.f:"k",kb2:1,k:OP.some(q=>q[0]==o.k)?o.k:o.d?"gs":"gd",me:o.me?1:0,mir:o.mir?1:0,p:o.p,lv:[0,1,2].includes(o.lv)?o.lv:1,rule:[0,1,2].includes(o.rule)?o.rule:0,skin:[0,1].includes(o.skin)?o.skin:null,snd:o.snd===0?0:1,hap:o.hap===0?0:1,g:o.g&&Array.isArray(o.g.mv)?{...(o.g.free?{free:1,k0:+o.g.k0||0}:{}),mv:o.g.mv,id:+o.g.id||Date.now(),t:+o.g.t||Date.now(),n0:+o.g.n0||0,ls:Array.isArray(o.g.ls)?o.g.ls.filter(x=>Array.isArray(x)&&x.length==2):[],es:o.g.es&&typeof o.g.es=="object"?o.g.es:{}}:null}}catch(e){}
 // 대진 통계: 받은 기보를 포진별로 나눠 센 승패와 30수 시점 엔진 평가(내 쪽 기준, 100 = 1점)
 let STT=null;fetch("stats.json").then(r=>r.ok?r.json():null).then(j=>{STT=j;if(D)draw()}).catch(()=>{});
-function muText(){if(!STT||E.rv||E.rp)return"";const t=STT[S.f+"_"+S.k+S.me],me=S.me?"한":"초";if(!t||!t.n)return"이 대진은 받은 기보에 없어 승률을 낼 수 없습니다.";
+function muText(){if(!STT||E.rv||E.rp)return"";const t=STT[(S.f=="k"?"g":S.f)+"_"+S.k+S.me],me=S.me?"한":"초";if(!t||!t.n)return"이 대진은 받은 기보에 없어 승률을 낼 수 없습니다.";
 const dec=t.w+t.l,ev=t.e==null?"":` · 30수 평가 ${Math.abs(t.e)<5?"비슷":(t.e>0?"내 쪽 +":"상대 쪽 +")+(Math.abs(t.e)/100).toFixed(2)}`;
 return`<b>이 대진의 기보 ${t.n}판</b> · 결과가 적힌 ${dec+t.d}판에서 내 편(${me}) 승 ${t.w} · 패 ${t.l} · 비김 ${t.d}${dec>=5?` → <b>승률 ${Math.round(100*t.w/dec)}%</b>`:""}${ev}${t.n<30?" · 판 수가 적어 참고만 하세요":""}`}
 const fillFace=()=>{if(!ops().some(q=>q[0]==S.k))S.k=S.f=="g"?"gd":"gs";$("face").innerHTML=ops().map(q=>`<option value="${q[0]}">${q[1]}</option>`).join("")};fillFace();
