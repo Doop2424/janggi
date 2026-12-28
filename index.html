@@ -52,7 +52,7 @@ details{border-top:1px solid var(--rule);padding:12px 0;font-size:14px;color:var
 <div class="right"><div aria-live="polite"><h2 id="now">분석을 불러오는 중입니다</h2><ul id="why"></ul></div>
 <h2 id="ch"></h2><div id="cs"></div><h2 id="ph"></h2><div id="path"></div>
 <details><summary>읽는 법과 한계</summary>
-<p>내 포진을 면상으로 고르면, 내 쪽은 마를 궁성 귀에 올리고, 반대쪽 포를 그 마 너머로 넘기고, 상을 궁 바로 앞(면)에 놓고, 궁을 내려 사를 궁 앞에 올리는 안궁까지 차례로 짭니다. 장기도사 자료실 기보에서 면상을 둔 18판의 순서를 따른 것입니다. 다 짠 뒤에도 면의 상, 안궁, 가운데 졸을 되도록 지킵니다. 사람이 쓰는 면상 원칙에 맞춘 수순이라 엔진 평가로는 추천 수보다 손해로 나오며, 그 차이는 평가에 그대로 보입니다. 상대 수는 엔진 추천 수입니다.</p>
+<p>내 포진을 면상으로 고르면, 수순은 실제 기보에서 가져온 것입니다. 장기도사 자료실 기보 3,461판 가운데 면상을 둔 286판을 내 편과 상대 차림별로 묶어, 여러 판에서 둔 수를 갈래로 삼았습니다. 후보마다 '기보 몇 판 중 몇 판'이 표시되고, 기보가 끝난 뒤는 엔진이 이어 둡니다. 수마다 엔진 평가를 붙였고, 엔진이 0.5 넘게 손해로 보는 수에는 그 내용을 적었습니다. 상대 수도 기보에서 둔 수입니다. 기보가 적은 묶음(상이 엇갈림)은 갈래가 한두 개뿐입니다.</p>
 <p>기보 열기: 장기도사 기보 파일(.gib)을 고르면 이 기기 안에서만 읽어 한 수씩 볼 수 있습니다. 파일은 어디에도 올라가지 않고, 마지막에 연 파일은 이 기기에 남습니다. 기보를 보다가 '추천 수 보기'를 누르면 그 자리의 엔진 추천과 평가가 나옵니다.</p>
 <p>기보 채점: 기보 목록의 '모두 채점'이나 보는 판의 '이 판 채점'을 누르면 수마다 엔진 평가를 붙이고, 판별로 한 수 평균 손해를 냅니다. 낮을수록 잘 둔 판이고, '잘 둔 판부터'로 줄을 세울 수 있습니다. 한 수에 0.12초씩만 읽는 빠른 채점이라 판끼리 비교하는 용도이며, 승부가 크게 기운 뒤의 수는 계산에서 뺍니다.</p>
 <p>놔보기: 지금 자리에서 초와 한의 수를 모두 직접 두어 봅니다. 둘 때마다 추천 수와 비교해 주고, 기록에는 남지 않습니다. '놔보기 끝내기'를 누르면 보던 자리로 돌아갑니다.</p>
@@ -86,7 +86,7 @@ const PAL=[{wood:"#e8bd74",line:"#5b3a12",pc:"#fff3d6",ink:"#23180a",bg:"#ffffff
 const $=i=>document.getElementById(i),HJ={r:"車",n:"馬",b:"象",a:"士",c:"包",p:"卒",k:"楚"},HN={p:"兵",k:"漢"},NM={r:"차",n:"마",b:"상",a:"사",c:"포",p:"졸",k:"궁"};
 const LV=[["쉬움",200,-8],["보통",500,6],["강함",2000,20]];
 const OP=[["gd","귀마 (상이 엇갈림)"],["gs","귀마 (상이 마주봄)"],["wo","원앙마로 짤 때 (마상상마)"],["md","면상으로 짤 때 (상이 엇갈림)"],["ms","면상으로 짤 때 (상이 마주봄)"],["an","마상상마, 추천 진행"],["ba","상마마상, 추천 진행"]];
-const FM=[["g","귀마"],["m","면상"]],SUB={gd:"추천 진행 (상이 엇갈림)",gs:"추천 진행 (상이 마주봄)",an:"마상상마, 추천 진행",ba:"상마마상, 추천 진행"};
+const FM=[["g","귀마"],["m","면상"]],SUB={gs:"상이 마주보는 차림 (기보 가장 많음)",gd:"상이 엇갈리는 차림",an:"마상상마 차림 (원앙마 계열)",ba:"상마마상 차림 (양귀마 계열)"};
 const ops=()=>S.f=="g"?OP:Object.entries(SUB);
 const key=()=>S.f!="g"?S.f+"_"+S.k+S.me:S.k[0]=="g"?S.k:S.k+S.me;
 let D=null,S={f:"g",k:"gd",me:0,mir:0,p:[],g:null,lv:1,rule:0,skin:null,snd:1,hap:1},E={w:null,busy:0,legal:[],sel:null,msg:"",hint:null,base:null,over:"",note:[]};
@@ -152,7 +152,7 @@ $("now").innerHTML=esc(E.over||E.msg||(S.g.free?`놔보기 · ${n%2?"한":"초"}
 $("why").innerHTML=(E.note.length?E.note:["기물을 누르면 갈 수 있는 자리가 표시됩니다."]).map(t=>`<li>${txt(t)}</li>`).join("");$("ch").textContent="";$("cs").innerHTML=""}
 const cho=n%2==0,mine=cho!=!!S.me;
 if(!S.g)$("ch").textContent=E.rp&&c.length?`${E.rp.kb?"기보 보기":"지난 대국 다시 보기"} · ${n}/${E.rp.mv.length}수`:c.length?`${mine?"내":"상대"} 차례 (${cho?"초":"한"}) · 후보 ${c.length}개`:n&&L[n-1].n.end||`여기까지 ${n}수입니다. 이전이나 처음을 눌러 다른 수를 골라 보세요`;
-if(!S.g)$("cs").innerHTML=c.map((k,i)=>`<button class="c" data-i="${i}"><span><b>${i+1}. ${mv(k,g[sp(k.m)[0]])}</b><i>${k.rp?"실제로 둔 수":k.v==null?"이어지는 수":k.st==2?"내 포진을 짜는 수":k.st?"상대의 포진 수":k.e||k.a?"엔진끼리 이어 둔 수":i==0?"추천":"추천보다 −"+(Math.max(0,k.g)/100).toFixed(2)}</i><em class="${k.v>0?"C":"H"}">${ev(k.v)}${k.v==null?"":" · "+Math.max(wp(k.v),100-wp(k.v))+"%"}</em></span><small>${txt(k.r[0])}</small></button>`).join("");
+if(!S.g)$("cs").innerHTML=c.map((k,i)=>`<button class="c" data-i="${i}"><span><b>${i+1}. ${mv(k,g[sp(k.m)[0]])}</b><i>${k.rp?"실제로 둔 수":k.bk?`기보 ${k.bk[0]}/${k.bk[1]}판`:k.v==null?"이어지는 수":k.st==2?"내 포진을 짜는 수":k.st?"상대의 포진 수":k.e||k.a?"엔진끼리 이어 둔 수":i==0?"추천":"추천보다 −"+(Math.max(0,k.g)/100).toFixed(2)}</i><em class="${k.v>0?"C":"H"}">${ev(k.v)}${k.v==null?"":" · "+Math.max(wp(k.v),100-wp(k.v))+"%"}</em></span><small>${txt(k.r[0])}</small></button>`).join("");
 $("ph").textContent=n?n>24?"최근 24수":"지금까지 둔 수":"";$("path").innerHTML=L.map((q,i)=>`<button data-k="${i+1}" class="${q.pc<"a"?"C":"H"}">${i+1}. ${mv(q.n,q.pc)}</button>`).slice(-24).join("");
 $("side").innerHTML="내 편<b>"+(S.me?"한":"초")+"</b>";$("form").innerHTML="내 차림<b>"+form()+"</b>";$("so").innerHTML="소리<b>"+(S.snd?"켬":"끔")+"</b>";$("hp").innerHTML="진동<b>"+(S.hap?"켬":"끔")+"</b>";$("sk").innerHTML="판 색<b>"+(S.skin==null?"자동":S.skin?"어둡게":"밝게")+"</b>";$("face").value=S.k;$("mine").value=S.f;
 for(const i of["nx","f10","end"])$(i).style.visibility=c.length?"":"hidden";
@@ -419,9 +419,9 @@ $("sk").onclick=()=>{S.skin=S.skin==null?0:S.skin==0?1:null;if(D)draw();else sav
 const roBoard=new ResizeObserver(()=>{if(lastH)render(lastH)});roBoard.observe($("cv"));matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(lastH)render(lastH)});
 addEventListener("keydown",e=>{if(!D||S.g)return;if(e.key=="ArrowRight")go(0);if(e.key=="ArrowLeft")back()});
 try{const o=JSON.parse(localStorage.getItem("gwima"));if(o&&Array.isArray(o.p))S={f:FM.some(q=>q[0]==o.f)?o.f:"g",k:OP.some(q=>q[0]==o.k)?o.k:o.d?"gs":"gd",me:o.me?1:0,mir:o.mir?1:0,p:o.p,lv:[0,1,2].includes(o.lv)?o.lv:1,rule:[0,1,2].includes(o.rule)?o.rule:0,skin:[0,1].includes(o.skin)?o.skin:null,snd:o.snd===0?0:1,hap:o.hap===0?0:1,g:o.g&&Array.isArray(o.g.mv)?{...(o.g.free?{free:1,k0:+o.g.k0||0}:{}),mv:o.g.mv,id:+o.g.id||Date.now(),t:+o.g.t||Date.now(),n0:+o.g.n0||0,ls:Array.isArray(o.g.ls)?o.g.ls.filter(x=>Array.isArray(x)&&x.length==2):[],es:o.g.es&&typeof o.g.es=="object"?o.g.es:{}}:null}}catch(e){}
-const fillFace=()=>{if(!ops().some(q=>q[0]==S.k))S.k="gd";$("face").innerHTML=ops().map(q=>`<option value="${q[0]}">${q[1]}</option>`).join("")};fillFace();
+const fillFace=()=>{if(!ops().some(q=>q[0]==S.k))S.k=S.f=="g"?"gd":"gs";$("face").innerHTML=ops().map(q=>`<option value="${q[0]}">${q[1]}</option>`).join("")};fillFace();
 $("mine").innerHTML=FM.map(q=>`<option value="${q[0]}">${q[1]}</option>`).join("");
-$("mine").onchange=e=>{if(E.rv){S.me=E.rv.me0;E.rv=null;S.g=null}if(E.rp){S.me=E.me0;E.rp=null}S.f=e.target.value;fillFace();S.p=[];load(!!S.g)};
+$("mine").onchange=e=>{if(E.rv){S.me=E.rv.me0;E.rv=null;S.g=null}if(E.rp){S.me=E.me0;E.rp=null}S.f=e.target.value;S.k=S.f=="g"?"gd":"gs";fillFace();S.p=[];load(!!S.g)};
 $("face").onchange=e=>{if(E.rv){S.me=E.rv.me0;E.rv=null;S.g=null}if(E.rp){S.me=E.me0;E.rp=null}S.k=e.target.value;S.p=[];load(!!S.g)};
 async function load(again){const k=key(),G=S.g;S.g=null;D=null;$("now").textContent="분석을 불러오는 중입니다";$("face").value=S.k;$("mine").value=S.f;
 try{const r=await fetch(k+".json");if(!r.ok)throw 0;const j=await r.json();if(k!=key())return;D=j;S.p.length=Math.min(S.p.length,walk(999).L.length);if(again)reset([]);else if(G)reset(G.mv,G.id?G:undefined);else draw()}
