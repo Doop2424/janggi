@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>장기 초반 연구판</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1a1713" media="(prefers-color-scheme: dark)"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="장기 연구판">
-<meta name="claude:search" content="장기 내 포진(귀마, 면상)을 골라 상대 포진(귀마, 원앙마, 면상, 마상상마, 상마마상)별 초반 20수를 갈래별로 골라 보고, 추천 수순은 종국 무렵까지 이어 보며, 어느 자리에서든 내장 AI와 직접 두고, 내 실수만 모아 다시 푸는 연구판. 나무 장기판에서 후보 수를 눌러 진행하고, 수마다 이유와 엔진 평가를 읽는다. 한국 장기 포진, 정석, 오프닝 탐색기.">
+<meta name="claude:search" content="장기 내 포진(귀마, 면상, 원앙마, 양귀마)을 골라 상대 포진(귀마, 원앙마, 면상, 마상상마, 상마마상)별 초반 20수를 갈래별로 골라 보고, 추천 수순은 종국 무렵까지 이어 보며, 어느 자리에서든 내장 AI와 직접 두고, 내 실수만 모아 다시 푸는 연구판. 나무 장기판에서 후보 수를 눌러 진행하고, 수마다 이유와 엔진 평가를 읽는다. 한국 장기 포진, 정석, 오프닝 탐색기.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700&display=swap">
 <style>
 :root{color-scheme:light dark;--wood:#e8bd74;--line:#5b3a12;--pc:#fff3d6;--bg:#fff;--ink:#23180a;--sub:#66563f;--rule:#dccfb8;--cho:#00594a;--han:#b3201a;--on:#23180a}
@@ -52,7 +52,7 @@ details{border-top:1px solid var(--rule);padding:12px 0;font-size:14px;color:var
 <div class="right"><div aria-live="polite"><h2 id="now">분석을 불러오는 중입니다</h2><ul id="why"></ul></div>
 <h2 id="ch"></h2><div id="cs"></div><h2 id="ph"></h2><div id="path"></div>
 <details><summary>읽는 법과 한계</summary>
-<p>내 포진을 면상으로 고르면, 수순은 실제 기보에서 가져온 것입니다. 장기도사 자료실 기보 3,461판 가운데 면상을 둔 286판을 내 편과 상대 차림별로 묶어, 여러 판에서 둔 수를 갈래로 삼았습니다. 후보마다 '기보 몇 판 중 몇 판'이 표시되고, 기보가 끝난 뒤는 엔진이 이어 둡니다. 수마다 엔진 평가를 붙였고, 엔진이 0.5 넘게 손해로 보는 수에는 그 내용을 적었습니다. 상대 수도 기보에서 둔 수입니다. 기보가 적은 묶음(상이 엇갈림)은 갈래가 한두 개뿐입니다.</p>
+<p>내 포진을 면상, 원앙마, 양귀마로 고르면 수순이 실제 기보에서 나옵니다. 장기도사 자료실 기보 3,461판에서 그 포진을 둔 판(면상 286판, 원앙마 633판, 양귀마 651판)을 내 편과 상대 차림별로 묶어, 여러 판에서 둔 수를 갈래로 삼았습니다. 후보마다 '기보 몇 판 중 몇 판'이 표시되고, 수마다 엔진 평가가 붙습니다. 엔진이 1.5 넘게 손해로 보는 수는 가장 많이 둔 수가 아니면 뺐고, 기보가 끝난 뒤는 엔진이 이어 둡니다. 원앙마는 마상상마, 양귀마는 상마마상 차림에서 시작합니다.</p>
 <p>기보 열기: 장기도사 기보 파일(.gib)을 고르면 이 기기 안에서만 읽어 한 수씩 볼 수 있습니다. 파일은 어디에도 올라가지 않고, 마지막에 연 파일은 이 기기에 남습니다. 기보를 보다가 '추천 수 보기'를 누르면 그 자리의 엔진 추천과 평가가 나옵니다.</p>
 <p>기보 채점: 기보 목록의 '모두 채점'이나 보는 판의 '이 판 채점'을 누르면 수마다 엔진 평가를 붙이고, 판별로 한 수 평균 손해를 냅니다. 낮을수록 잘 둔 판이고, '잘 둔 판부터'로 줄을 세울 수 있습니다. 한 수에 0.12초씩만 읽는 빠른 채점이라 판끼리 비교하는 용도이며, 승부가 크게 기운 뒤의 수는 계산에서 뺍니다.</p>
 <p>놔보기: 지금 자리에서 초와 한의 수를 모두 직접 두어 봅니다. 둘 때마다 추천 수와 비교해 주고, 기록에는 남지 않습니다. '놔보기 끝내기'를 누르면 보던 자리로 돌아갑니다.</p>
@@ -86,8 +86,8 @@ const PAL=[{wood:"#e8bd74",line:"#5b3a12",pc:"#fff3d6",ink:"#23180a",bg:"#ffffff
 const $=i=>document.getElementById(i),HJ={r:"車",n:"馬",b:"象",a:"士",c:"包",p:"卒",k:"楚"},HN={p:"兵",k:"漢"},NM={r:"차",n:"마",b:"상",a:"사",c:"포",p:"졸",k:"궁"};
 const LV=[["쉬움",200,-8],["보통",500,6],["강함",2000,20]];
 const OP=[["gd","귀마 (상이 엇갈림)"],["gs","귀마 (상이 마주봄)"],["wo","원앙마로 짤 때 (마상상마)"],["md","면상으로 짤 때 (상이 엇갈림)"],["ms","면상으로 짤 때 (상이 마주봄)"],["an","마상상마, 추천 진행"],["ba","상마마상, 추천 진행"]];
-const FM=[["g","귀마"],["m","면상"]],SUB={gs:"상이 마주보는 차림 (기보 가장 많음)",gd:"상이 엇갈리는 차림",an:"마상상마 차림 (원앙마 계열)",ba:"상마마상 차림 (양귀마 계열)"};
-const ops=()=>S.f=="g"?OP:Object.entries(SUB);
+const FM=[["g","귀마"],["m","면상"],["w","원앙마"],["y","양귀마"]],SUB={gs:"상이 마주보는 차림 (기보 가장 많음)",gd:"상이 엇갈리는 차림",an:"마상상마 차림 (원앙마 계열)",ba:"상마마상 차림 (양귀마 계열)"},SUB2={gs:"귀마 차림 (마상마상·상마상마)",an:"마상상마 차림 (원앙마 계열)",ba:"상마마상 차림 (양귀마 계열)"};
+const ops=()=>S.f=="g"?OP:Object.entries(S.f=="m"?SUB:SUB2);
 const key=()=>S.f!="g"?S.f+"_"+S.k+S.me:S.k[0]=="g"?S.k:S.k+S.me;
 let D=null,S={f:"g",k:"gd",me:0,mir:0,p:[],g:null,lv:1,rule:0,skin:null,snd:1,hap:1},E={w:null,busy:0,legal:[],sel:null,msg:"",hint:null,base:null,over:"",note:[]};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),sp=m=>m.match(/[a-i]\d+/g);
