@@ -32,16 +32,21 @@ select{font:inherit;font-size:16px;font-weight:700;color:inherit;background:var(
 .fold[open]{padding-bottom:12px}.fold .nav{grid-template-columns:1fr 1fr 1fr}#more #hb,#more #kb{margin-top:8px}
 #sn{grid-template-columns:1fr 1fr 1.5fr}#play{grid-column:1/3}#qz{grid-column:3;font-size:13px;padding-left:4px;padding-right:4px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:560px;margin:8px auto 0}.two button{margin:0!important;font-size:14px}
-.fold>summary{list-style:none}.fold>summary::-webkit-details-marker{display:none}.fold>summary::before{content:"▸";margin-right:8px}.fold[open]>summary::before{content:"▾"}#kb{display:block;width:100%;border-color:var(--line);font-weight:700}#play{order:0}#sn2[hidden]{display:none}#pn{grid-template-columns:1fr 1fr 1fr}#pn #lv{grid-column:1}#pn #ru{grid-column:2/4}#ud{grid-column:1/-1}
+.fold>summary{list-style:none}.fold>summary::-webkit-details-marker{display:none}.fold>summary::before{content:"▸";margin-right:8px}.fold[open]>summary::before{content:"▾"}#kb{display:block;width:100%;border-color:var(--line);font-weight:700}#play{order:0}#sn2[hidden]{display:none}
+#rz{max-width:560px;margin:6px auto 10px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;line-height:1.5;min-height:92px;box-sizing:border-box}#rz b{display:block;font-size:15px}#rz ul{margin:2px 0 0;padding-left:18px}#rz li{margin:1px 0}
+#st{margin-top:10px}#pdp{margin-bottom:8px}
+@media(min-width:860px){#rz{display:none}}@media(max-width:859px){#nw{display:none}}
+.pl small{display:block;margin-top:5px;font-size:13px;line-height:1.45;color:var(--sub)}#pn{grid-template-columns:1fr 1fr 1fr}#pn #lv{grid-column:1}#pn #ru{grid-column:2/4}#ud{grid-column:1/-1}
 </style>
 <div class="left"><div class="hd"><h1>장기 초반 연구판</h1><button id="side"></button></div><label class="opp" for="mine">내 포진<select id="mine"></select></label><label class="opp" for="face">상대 포진<select id="face"></select></label><p id="mu" aria-live="polite"></p>
 <details class="fold" id="opt"><summary>설정 · 차림, 판 색, 소리, 진동</summary><div class="set"><button id="form"></button><button id="sk"></button><button id="so"></button><button id="hp"></button></div></details>
 <div id="bw"><canvas id="cv" role="img" aria-label="장기판"></canvas><svg id="bd" viewBox="0 0 372 418" aria-hidden="true"></svg></div>
-<div id="st"><div id="sp"></div><div id="wb"><i id="wc"></i></div><div id="wt"></div></div>
 <div id="pdp" hidden></div>
+<div id="rz" aria-hidden="true"></div>
 <div class="nav" id="sn"><button id="rs">처음</button><button id="pv">이전</button><button id="nx">추천 수 두기</button><button id="play">여기서 직접 두기</button><button id="qz"></button><button id="kh" hidden>추천 수 보기</button></div>
 <div class="nav" id="pn" hidden><button id="un">무르기</button><button id="hi">힌트 보기</button><button id="ex">연구판으로</button><button id="ps">한 수 쉬기</button><button id="pd2">수읽기</button><button id="new">새로 시작</button><button id="lv"></button><button id="ru"></button></div>
 <div class="nav" id="rn" hidden><button id="rr">다시 풀기</button><button id="ra">정답 보기</button><button id="rnx">다음 문제</button><button id="rw">이유 보기</button><button id="rd">지우기</button><button id="rx">그만하기</button></div>
+<div id="st"><div id="sp"></div><div id="wb"><i id="wc"></i></div><div id="wt"></div></div>
 <div class="two"><button id="rvb"></button><button id="pzb"></button></div><p id="rvm" aria-live="polite"></p><p id="cl"></p>
 <details class="fold" id="more"><summary>더 보기 · 수읽기, 놔보기, 기보, 기록</summary>
 <div class="nav" id="sn2"><button id="pd">수읽기 보기</button><button id="fr">놔보기</button><button id="end">끝까지 가기</button><button id="b10">−10수</button><button id="f10">+10수</button><button id="ud" hidden>내가 넣은 수 지우기</button></div>
@@ -67,7 +72,7 @@ h2{font-size:18px;margin:0 0 6px;line-height:1.35}ul{margin:0 0 20px;padding-lef
 #kq{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;margin:0 0 8px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)}
 details{border-top:1px solid var(--rule);padding:12px 0;font-size:14px;color:var(--sub)}summary{cursor:pointer;min-height:32px;color:var(--ink)}p{margin:6px 0}
 </style>
-<div class="right"><div aria-live="polite"><h2 id="now">분석을 불러오는 중입니다</h2><ul id="why"></ul></div>
+<div class="right"><div aria-live="polite" id="nw"><h2 id="now">분석을 불러오는 중입니다</h2><ul id="why"></ul></div>
 <h2 id="ch"></h2><div id="cs"></div><h2 id="ph"></h2><div id="path"></div>
 <details><summary>읽는 법과 한계</summary>
 <p>화면 구성: 판 아래에는 자주 쓰는 버튼만 둡니다(처음·이전·추천 수 두기, 여기서 직접 두기, 가리고 맞히기, 내 실수 다시 풀기, 전술 문제). 차림·판 색·소리·진동은 '설정'에, 수읽기 보기·놔보기·끝까지 가기·지난 대국·기보 열기·기록 내보내기는 '더 보기'에 접혀 있습니다.</p>
@@ -78,6 +83,7 @@ details{border-top:1px solid var(--rule);padding:12px 0;font-size:14px;color:var
 <p>평가 수치는 어떻게 나오나: 엔진은 한 자리를 볼 때 기물 점수만 세지 않고, 많은 대국 자리로 학습한 신경망(NNUE)에 판 전체의 기물 배치를 넣어 점수 하나를 얻습니다. 그다음 내 수와 상대 응수를 여러 수 앞까지 가지 쳐 보고, 서로 가장 좋은 수만 둔다고 했을 때 도달하는 자리의 점수를 지금 자리의 평가로 삼습니다. 승률은 이 점수를 정해진 식으로 환산한 추정값입니다(+1.00이면 약 59%, +3.00이면 약 75%). 실제 승패 통계가 아닙니다.</p>
 <p>가리고 맞히기: 켜면 연구 화면에서 내 차례의 후보 번호와 목록이 가려집니다. 판에서 기물과 갈 자리를 눌러 다음 수를 먼저 두어 보고, 후보에 있으면 그 수로 진행하고 없으면 후보와 이유가 나타납니다. 상대 차례는 가리지 않습니다. 기보 보기에서는 쓰지 않습니다.</p>
 <p>수읽기에서 고른 수 넣기: 연구 화면에서 수읽기 후보를 고른 뒤 '이 수를 연구판에 넣기'를 누르면 그 수와 예상 수순이 연구판 후보에 '내가 넣은 수'로 추가되고 그 수로 진행합니다. 이 기기에 저장되어 다음에 열어도 남고, '내가 넣은 수 지우기'로 그 대진에서 넣은 수를 모두 지웁니다. 직접 두기에서는 '이 수 두기'로 바로 둡니다.</p>
+<p>이유 보기: 휴대폰에서는 방금 둔 수와 그 이유가 판 바로 아래 상자에 나옵니다. 수읽기 후보, 힌트, 기보의 '추천 수 보기'에도 이유가 붙습니다. 이 이유는 그 자리의 합법 수를 따져 자동으로 만든 설명(잡기, 장군, 피하기, 지키기, 위협, 전개, 길 넓히기)이라, 엔진이 그 수를 고른 계산 전체를 담지는 못합니다.</p>
 <p>수읽기 보기: 엔진이 지금 자리에서 몇 수 앞까지 읽는지, 유력한 후보 세 가지와 각 후보의 예상 수순을 보여줍니다. 엔진은 1수 앞, 2수 앞 식으로 점점 깊이 읽어 가며 평가를 고치는데, 그 과정에서 1순위가 바뀌면 그 내용도 적습니다. 살펴본 자리는 수십만 개지만 화면에는 가장 유력한 세 갈래만 나옵니다. 휴대폰은 PC보다 덜 깊이 읽습니다.</p>
 <p>놔보기: 지금 자리에서 초와 한의 수를 모두 직접 두어 봅니다. 둘 때마다 추천 수와 비교해 주고, 기록에는 남지 않습니다. '놔보기 끝내기'를 누르면 보던 자리로 돌아갑니다.</p>
 <p>진동 버튼을 켜면 수를 둘 때 휴대폰이 짧게 떨립니다. 기물을 잡는 수는 두 번 떨립니다. 안드로이드 휴대폰에서만 되고, 아이폰과 PC에서는 동작하지 않습니다.</p>
@@ -316,9 +322,9 @@ E.busy=0;if(S.g&&S.g!==G)turn();else if(S.g&&E.pend){const m=E.pend;E.pend=null;
 // 기보를 보는 중에 누르면 그 자리의 엔진 추천 수를 계산해 보여준다.
 function khText(g,c){const K=E.kh;if(K.msg)return[K.msg];if(!K.b||K.b=="(none)")return["이 자리에서는 둘 수 있는 수가 없습니다."];
 const o=[`엔진 추천: ${mvName(g,K.b)}${K.v==null?"":" · 평가 "+ev(K.v)}`],nx=c[0]&&c[0].m;if(nx)o.push(nx==K.b?"실제로 둔 다음 수와 같습니다.":`실제로 둔 다음 수는 ${mvName(g,nx)}입니다.`);
-const h={...g},q=[];for(const m of K.pv.slice(0,4)){const[a,b]=sp(m);if(!h[a])break;q.push(mvName(h,m));if(a!=b){h[b]=h[a];delete h[a]}}if(q.length>1)o.push("엔진이 본 진행: "+q.join(" → "));return o}
+const h={...g},q=[];for(const m of K.pv.slice(0,4)){const[a,b]=sp(m);if(!h[a])break;q.push(mvName(h,m));if(a!=b){h[b]=h[a];delete h[a]}}if(K.why)o.splice(1,0,...K.why.map(x=>"이유: "+x));if(q.length>1)o.push("엔진이 본 진행: "+q.join(" → "));return o}
 $("kh").onclick=async()=>{if(E.kg){$("km").textContent="채점 중에는 쓸 수 없습니다. 채점을 멈춘 뒤 눌러 주세요.";return}if(!D||S.g||E.busy)return;const mv=walk(999).L.map(q=>q.n.m),k=mv.length,same=()=>!S.g&&E.kh&&E.kh.k==k;E.busy=1;E.kh={k,msg:"추천 수를 계산하는 중입니다 (처음에는 엔진을 받느라 조금 걸립니다)"};draw();
-try{await boot();E.msg="";const r=await think(mv,1000,20);if(same())E.kh={k,b:r.b,v:r.v==null?null:(k%2?-r.v:r.v),pv:(r.pv||[]).filter(okM).slice(0,5)}}catch(x){if(same())E.kh={k,msg:"엔진을 불러오지 못했습니다. 새로고침한 뒤 다시 눌러 주세요."}}
+try{await boot();E.msg="";const r=await think(mv,1000,20);if(same())E.kh={k,b:r.b,v:r.v==null?null:(k%2?-r.v:r.v),pv:(r.pv||[]).filter(okM).slice(0,5)};if(same()&&r.b&&okM(r.b))try{E.kh.why=await whyMove(walk(999).g,k%2==0,r.b,E.kh.pv)}catch(y){}}catch(x){if(same())E.kh={k,msg:"엔진을 불러오지 못했습니다. 새로고침한 뒤 다시 눌러 주세요."}}
 E.busy=0;if(S.g)turn();else draw()};
 // 기보 열기: 장기도사 기보(.gib)를 이 기기 안에서만 읽는다. 한 파일에 여러 판이 들어 있을 수 있다.
 // 좌표는 "가로줄 세로줄"(가로줄 1이 한 쪽 맨 뒷줄, 0이 초 쪽 맨 뒷줄), 차림은 화면 왼쪽부터 읽는다. 초가 먼저 둔다.
@@ -336,6 +342,44 @@ const ca=h["초포진"]||h["초차림"],ha=h["한포진"]||h["한차림"],all=Ob
 for(const c of cs){for(const q of hs){const b=`${q.toLowerCase()}/4k4/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/4K4/${c}`,r=gibMoves(tok,b);if(!best||r.mv.length>best.mv.length)best={b,...r};if(r.bad<0)break}if(best&&best.bad<0)break}
 if(!best||!best.mv.length)continue;const cut=s=>String(s||"").slice(0,40);
 out.push({t:cut(h["대회명"]),rd:cut(h["회전"]),dt:cut(h["대국일자"]),cp:cut(h["초대국자"]),hp:cut(h["한대국자"]),res:cut(h["대국결과"]),b:best.b,mv:best.mv,bad:best.bad})}return out}
+// 엔진이 고른 수에 이유를 붙인다: 잡기·장군·피하기·지키기·위협·전개·길 넓히기를 합법 수 목록으로 판정한다.
+const W_JO={차:"를",포:"를",마:"를",상:"을",사:"를",졸:"을",병:"을",궁:"을"},W_GA={차:"가",포:"가",마:"가",상:"이",사:"가",졸:"이",병:"이",궁:"이"},W_RO={차:"로",포:"로",마:"로",상:"으로",사:"로",졸:"로",병:"으로",궁:"으로"};
+const toFen=(g,s)=>{const o=[];for(let r=10;r>=1;r--){let row="",e=0;for(let x=0;x<9;x++){const q=g["abcdefghi"[x]+r];if(q){if(e){row+=e;e=0}row+=q}else e++}if(e)row+=e;o.push(row)}return o.join("/")+" "+s+" - - 0 1"};
+async function legalMany(F){const v=VAR[rule()],pre=E.var==v?"":`setoption name UCI_Variant value ${v}\n`;E.var=v;const L=await ask({cmd:pre+F.map(f=>`position fen ${f}\ngo perft 1\n`).join("")}),out=[];let cur=[];
+for(const l of L){const m=/^((?:[a-i]\d+){2}): 1/.exec(l);if(m)cur.push(m[1]);else if(/^Nodes searched/.test(l)){out.push(cur);cur=[]}}while(out.length<F.length)out.push([]);return out}
+async function whyMove(b,w,m,pv){const[a,t]=sp(m);if(a==t)return["모양을 그대로 두고 한 수 쉽니다. 지금 배치를 바꾸면 오히려 손해라고 본 수입니다."];if(!b[a])return[];
+const ap=(g,x)=>{const[p,q]=sp(x),h={...g};if(p!=q){h[q]=h[p];delete h[p]}return h},lo=q=>q.toLowerCase(),b2=ap(b,m),S_=w?"w":"b",O=w?"b":"w";
+const sets=[[b,w],[b2,!w],[b2,w],[b,!w]],LL=await legalMany(sets.map(([g,x])=>toFen(g,x?"w":"b"))),[Lf,Lq,Lqs,Lps]=LL;
+const cl=sets.map(([g,x],i)=>LL[i].filter(y=>{const[p,q]=sp(y);return p!=q&&g[q]&&(g[q]<"a")!=x&&lo(g[q])!="k"})),flat=[];cl.forEach((c,i)=>c.forEach(y=>flat.push(toFen(ap(sets[i][0],y),sets[i][1]?"b":"w"))));
+const RR=flat.length?await legalMany(flat):[];let ri=0;
+const th=cl.map((c,i)=>{const o=[],g=sets[i][0];for(const y of c){const[p,q]=sp(y),re=RR[ri++].some(z=>sp(z)[1]==q),gn=val[lo(g[q])]-(re?val[lo(g[p])]:0);if(gn>0)o.push({t:q,a:p,g:gn})}return o}),[my0,tq,my1,tp]=th;
+const out=[],c=b[a],l=lo(c),n=nm(c),h3=w?"3":"8",home=w?"1":"10",find=(g,ch)=>Object.keys(g).find(k=>g[k]==ch);
+if(b[t]){const r=Lq.some(x=>sp(x)[1]==t),tn=nm(b[t]);out.push(`상대 ${tn}${W_JO[tn]} 잡습니다. `+(r?`되잡히면 ${n}${"차포마사".includes(n)?"와":"과"} ${tn}의 교환이 됩니다.`:"되잡힐 수가 없습니다."))}
+const kq=find(b2,w?"k":"K");let giv=false;if(kq&&Lqs.some(x=>sp(x)[1]==kq)){out.push("장군입니다. 상대는 먼저 막거나 피해야 합니다.");giv=true}
+const ink=find(b,w?"K":"k"),chk=Lps.some(x=>sp(x)[1]==ink);if(chk)out.unshift("상대의 장군을 "+(l=="k"?"피합니다.":"막습니다."));
+if(!chk&&tp.some(k=>k.t==a)&&!tq.some(k=>k.t==t)){const at=tp.find(k=>k.t==a).a,an=nm(b[at]);out.push(`{${at}} ${an}에게 잡힐 위기의 ${n}${W_JO[n]} 피합니다.`)}
+const sv=[...new Set(tp.map(x=>x.t))].filter(k=>k!=a&&b2[k]==b[k]&&!tq.some(x=>x.t==k)).sort();
+if(sv.length&&!chk){const k=sv.reduce((p,x)=>val[lo(b[x])]>val[lo(b[p])]?x:p),at=tp.find(x=>x.t==k).a,an=nm(b[at]),kn=nm(b[k]);out.push(`{${at}} ${an}${W_GA[an]} 노리던 {${k}} ${kn}${W_JO[kn]} 지킵니다.`)}
+const old=new Set(my0.map(x=>x.t)),nw=my1.filter(k=>!old.has(k.t));
+if(nw.length&&!chk&&!giv){const k=nw.reduce((p,x)=>x.g>p.g?x:p),kn=nm(b2[k.t]),an=nm(b2[k.a]);out.push(`다음에 {${k.a}} ${an}${W_RO[an]} {${k.t}} ${kn}${W_JO[kn]} 잡겠다고 위협합니다.`)}
+const inP=x=>"def".includes(x[0])&&(w?["1","2","3"]:["8","9","10"]).includes(x.slice(1));
+if(l=="n"&&(t=="d"+h3||t=="f"+h3))out.push("마를 궁성 귀퉁이에 놓습니다. 궁을 지키면서 중앙도 살핍니다.");
+else if(l=="n"&&(t=="c"+h3||t=="g"+h3))out.push("마를 앞으로 전개해 다음 진출을 준비합니다.");
+else if(l=="n"&&a.slice(1)==home)out.push("맨 뒷줄에 있던 마를 전개합니다.");
+else if(l=="b"&&a.slice(1)==home)out.push("맨 뒷줄에 있던 상을 앞으로 내보냅니다.");
+else if(l=="c"&&t=="e"+h3)out.push("포를 궁 앞 중앙에 놓습니다(면포). 가운데 줄을 지키면서 상대 중앙을 겨눕니다.");
+else if(l=="c"&&inP(t)&&!inP(a))out.push("포를 궁성 안으로 들여 수비에 씁니다.");
+else if(l=="k")out.push(t.slice(1)==home?"궁을 맨 뒷줄로 내려 정면 공격에서 멀어집니다.":"궁의 자리를 옮겨 수비 모양을 다듬습니다.");
+else if(l=="a")out.push("사를 움직여 궁 주변 수비 모양을 다듬습니다.");
+else if(l=="p"){const ad=(g,x)=>[-1,1].some(d=>g[String.fromCharCode(x.charCodeAt(0)+d)+x.slice(1)]==c);if(ad(b2,t)&&!ad(b,a))out.push(`옆 ${n}과 나란히 붙어 서로 지켜 줍니다.`);else if(t[0]==a[0])out.push(`${n}을 한 칸 밀어 앞자리를 차지합니다.`)}
+const mob=L=>{const d={};for(const x of L){const[p,q]=sp(x);if(p!=q)d[p]=(d[p]||0)+1}return d},m0=mob(Lf),m1=mob(Lqs),e0=mob(Lps),e1=mob(Lq);let be=null,bn=null;
+for(const k in b2){const v=b2[k],lv=lo(v);if(!"rcnb".includes(lv))continue;if((v<"a")==w){const k0=k==t?a:k,df=(m1[k]||0)-(m0[k0]||0);if(df>=(lv=="c"?3:2)&&(!be||df*val[lv]>be[0]))be=[df*val[lv],k,v,m0[k0]||0,m1[k]||0]}
+else{const df=(e0[k]||0)-(e1[k]||0);if(df>=3&&(!bn||df*val[lv]>bn[0]))bn=[df*val[lv],k,v,e0[k]||0,e1[k]||0]}}
+if(be&&!chk){const vn=nm(be[2]);out.push((be[1]==t?`이 ${vn}의`:`{${be[1]}} ${vn}의`)+` 길이 넓어집니다(갈 수 있는 자리 ${be[3]}곳 → ${be[4]}곳).`)}
+if(bn&&!giv&&!chk&&out.length<3)out.push(`상대 {${bn[1]}} ${nm(bn[2])}의 길을 좁힙니다(${bn[3]}곳 → ${bn[4]}곳).`);
+out.length=Math.min(out.length,3);
+if(pv&&pv.length>2&&out.length<2){const g2=ap(b2,pv[1]),z=sp(pv[2]);if(z[0]!=z[1]&&g2[z[0]])out.push(`엔진은 이 수 다음에 {${z[0]}} ${nm(g2[z[0]])} → {${z[1]}}까지 이어 갑니다.`)}
+if(!out.length)out.push("당장 잡거나 지키는 목적은 없고, 다음 수를 위해 자리를 고치는 수입니다.");return out}
 // 수읽기에서 고른 수를 연구판 수순에 넣는다. 이 기기에 저장하고, 세트를 다시 불러올 때 덧붙인다.
 const UA=(()=>{try{return JSON.parse(localStorage.getItem("gwima_add")||"{}")||{}}catch(e){return{}}})();
 function uaSave(){try{localStorage.setItem("gwima_add",JSON.stringify(UA))}catch(e){}}
@@ -348,7 +392,7 @@ function pdHtml(P,g){const cho=v=>P.k%2?-v:v,me=(P.k%2==0)!=!!S.me,num="①②�
 let h=`<h3>수읽기 ${P.done?"결과":"중"}: ${P.depth||0}수 앞까지 읽음</h3><p>가장 깊이 따라간 가지 ${P.sel_||P.depth||0}수 · 살펴본 자리 ${(P.nodes||0).toLocaleString("ko-KR")}개${P.done?"":" · 읽는 중…"}</p>`;
 if(P.msg)return h+`<p>${esc(P.msg)}</p>`;
 for(let i=1;i<=3;i++){const ln=P.lines[i];if(!ln)continue;const gg={...g},chips=[];ln.pv.slice(0,6).some((m,j)=>{const[a,b]=sp(m);if(a!=b&&!gg[a])return true;chips.push(`<i class="${j%2==0?"me":""}">${j+1}. ${txt(mvName(gg,m))}</i>`);if(a!=b){gg[b]=gg[a];delete gg[a]}});
-h+=`<button class="pl${i-1==P.sel?" on":""}" data-l="${i-1}"><b>${num[i-1]} 후보</b> <em class="${cho(ln.v)>0?"C":"H"}">${ev(cho(ln.v))}</em><span>${chips.join("")}</span></button>`}
+h+=`<button class="pl${i-1==P.sel?" on":""}" data-l="${i-1}"><b>${num[i-1]} 후보</b> <em class="${cho(ln.v)>0?"C":"H"}">${ev(cho(ln.v))}</em><span>${chips.join("")}</span>${ln.why?`<small>${ln.why.map(x=>"· "+txt(x)).join("<br>")}</small>`:P.done&&!P.wd?"<small>이유를 정리하는 중…</small>":""}</button>`}
 const hs=P.hist.filter((x,i,a)=>!i||a[i-1].m!=x.m);if(hs.length>1)h+=`<p>깊이 읽을수록 바뀐 1순위: ${hs.map(x=>`${x.d}수 앞 ${txt(mvName(g,x.m))}`).join(" → ")}</p>`;
 else if(P.done&&hs.length)h+=`<p>읽는 내내 1순위가 바뀌지 않았습니다.</p>`;
 h+=`<p>짙은 칸은 지금 둘 차례(${P.k%2?"한":"초"})의 수, 옅은 칸은 그에 대한 응수입니다. 후보를 누르면 그 수순이 판에 번호로 그려집니다.</p>`;
@@ -358,8 +402,9 @@ try{await boot();E.msg="";P.msg="";await askStream({cmd:"setoption name Skill Le
 const mp=+(g("multipv")||1),v=t[si+1]=="mate"?(+t[si+2]>0?9999:-9999):+t[si+2],pv=t.slice(pi+1).filter(okM);if(!pv.length||mp>3)return;P.lines[mp]={v,pv};P.depth=Math.max(P.depth,+g("depth")||0);P.sel_=+g("seldepth")||P.sel_;P.nodes=+g("nodes")||P.nodes;
 if(mp==1){const d=+g("depth")||0,h=P.hist[P.hist.length-1];if(!h||h.d!=d)P.hist.push({d,m:pv[0]});else h.m=pv[0]}
 const now=Date.now();if(now-last>160&&E.pd===P){last=now;draw()}});
-await ask({cmd:"setoption name MultiPV value 1\n"})}catch(x){P.msg="엔진을 불러오지 못했습니다. 새로고침한 뒤 다시 눌러 주세요."}
-P.done=1;E.busy=0;if(S.g&&E.pend){const m=E.pend;E.pend=null;put(m)}else draw()}
+await ask({cmd:"setoption name MultiPV value 1\n"});P.done=1;if(E.pd===P)draw();
+const g0=S.g?gameWalk().g:walk(999).g;for(let i=1;i<=3;i++){const ln=P.lines[i];if(ln&&E.pd===P)try{ln.why=await whyMove(g0,k%2==0,ln.pv[0],ln.pv)}catch(x){}}}catch(x){P.msg="엔진을 불러오지 못했습니다. 새로고침한 뒤 다시 눌러 주세요."}
+P.done=1;P.wd=1;E.busy=0;if(S.g&&E.pend){const m=E.pend;E.pend=null;put(m)}else draw()}
 $("pd").onclick=$("pd2").onclick=()=>ponder(4000);
 $("pdp").onclick=e=>{const P=E.pd;if(!P)return;const l=e.target.closest("[data-l]");if(l){P.sel=+l.dataset.l;draw();return}const b=e.target.closest("[data-a]");if(!b||b.disabled)return;const a=b.dataset.a;
 if(a=="x"){E.pd=null;draw()}else if(a=="s"){P.len=Math.max(1,P.len-1);draw()}else if(a=="l"){P.len=Math.min(6,P.len+1);draw()}else if(a=="m"){E.pd=null;ponder(Math.min((P.ms||4000)*2.5,25000))}
@@ -465,7 +510,8 @@ $("ex").onclick=()=>reset(null);$("new").onclick=()=>reset([]);
 $("fr").onclick=()=>{if(!D)return;$("rvm").textContent="";const L=walk(999).L;reset(L.map(q=>q.n.m),{...newMeta(L.length),free:1,k0:L.length})};
 $("un").onclick=()=>{if(S.g.free){const mv=S.g.mv.slice();if(mv.length>(S.g.k0||0))mv.pop();return reset(mv,{...newMeta(mv.length),free:1,k0:S.g.k0||0})}let mv=S.g.mv.slice();do mv.pop();while(mv.length&&(mv.length%2==0)==!!S.me);reset(mv,carry(S.g,mv.length))};
 $("ps").onclick=()=>{const m=E.legal.find(isPass);if(m&&!E.pend){if(E.pk===S.g.mv.length){E.pk=-1;put(m)}else{E.pk=S.g.mv.length;E.note=["상대도 바로 쉬면 점수 판정으로 끝납니다. 쉬려면 한 번 더 누르세요."];draw()}}else{E.note=["지금은 쉴 수 없습니다."];draw()}};
-$("hi").onclick=()=>{const B=E.base;if(B&&S.g&&B.k==S.g.mv.length&&B.b){E.hint=B.b;const[a,b]=sp(B.b),g=gameWalk().g;E.note=[a==b?"추천은 한 수 쉬기입니다.":`추천은 {${a}}${nm(g[a])} → {${b}}입니다.`,`현재 평가는 ${ev(S.g.free?(B.k%2?-B.v:B.v):S.me?-B.v:B.v)}입니다.`]}else E.note=["아직 계산 중입니다. 잠시 뒤 다시 눌러 주세요."];draw()};
+$("hi").onclick=()=>{const B=E.base;if(B&&S.g&&B.k==S.g.mv.length&&B.b){E.hint=B.b;const[a,b]=sp(B.b),g=gameWalk().g;E.note=[a==b?"추천은 한 수 쉬기입니다.":`추천은 {${a}}${nm(g[a])} → {${b}}입니다.`,`현재 평가는 ${ev(S.g.free?(B.k%2?-B.v:B.v):S.me?-B.v:B.v)}입니다.`];
+if(!E.busy&&a!=b){const G=S.g,k=B.k;E.busy=1;whyMove(g,k%2==0,B.b,B.pv).then(r=>{if(S.g===G&&G.mv.length==k&&E.hint==B.b)E.note.splice(1,0,...r.map(x=>"이유: "+x))}).catch(()=>{}).finally(()=>{E.busy=0;if(S.g&&E.pend){const m=E.pend;E.pend=null;put(m)}else draw()})}}else E.note=["아직 계산 중입니다. 잠시 뒤 다시 눌러 주세요."];draw()};
 $("lv").onclick=()=>{S.lv=(S.lv+1)%3;draw()};
 $("ru").onclick=()=>{S.rule=(S.rule+1)%3;if(S.g&&!E.rv)reset(S.g.mv.slice(),carry(S.g,S.g.mv.length));else draw()};
 function tap(t){if(E.pend||!E.legal.length)return;const m=E.sel&&E.legal.find(q=>{const[a,b]=sp(q);return a==E.sel&&b==t&&a!=b});if(m)return put(m);E.sel=E.legal.some(q=>sp(q)[0]==t&&!isPass(q))&&E.sel!=t?t:null;draw()}
@@ -501,5 +547,6 @@ $("face").onchange=e=>{if(E.rv){S.me=E.rv.me0;E.rv=null;S.g=null}if(E.rp){S.me=E
 async function load(again){const k=key(),G=S.g;S.g=null;D=null;$("now").textContent="분석을 불러오는 중입니다";$("face").value=S.k;$("mine").value=S.f;
 try{const r=await fetch(k+".json");if(!r.ok)throw 0;const j=await r.json();if(k!=key())return;D=j;(UA[k]||[]).forEach(a=>uaPut(a.mv,a.line,a.v,a.d));S.p.length=Math.min(S.p.length,walk(999).L.length);if(again)reset([]);else if(G)reset(G.mv,G.id?G:undefined);else draw()}
 catch(e){if(k==key())$("now").textContent="분석 자료를 불러오지 못했습니다. 새로고침해 주세요."}}
+{const d0=draw;draw=function(){d0();$("rz").innerHTML="<b>"+$("now").innerHTML+"</b><ul>"+$("why").innerHTML+"</ul>"}}
 load(false);cloud();
 }</script></body></html>
