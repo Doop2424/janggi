@@ -54,6 +54,7 @@ details{border-top:1px solid var(--rule);padding:12px 0;font-size:14px;color:var
 <details><summary>읽는 법과 한계</summary>
 <p>내 포진을 면상으로 고르면, 내 쪽은 마를 궁성 귀에 올리고, 반대쪽 포를 그 마 너머로 넘기고, 상을 궁 바로 앞(면)에 놓고, 궁을 내려 사를 궁 앞에 올리는 안궁까지 차례로 짭니다. 장기도사 자료실 기보에서 면상을 둔 18판의 순서를 따른 것입니다. 다 짠 뒤에도 면의 상, 안궁, 가운데 졸을 되도록 지킵니다. 사람이 쓰는 면상 원칙에 맞춘 수순이라 엔진 평가로는 추천 수보다 손해로 나오며, 그 차이는 평가에 그대로 보입니다. 상대 수는 엔진 추천 수입니다.</p>
 <p>기보 열기: 장기도사 기보 파일(.gib)을 고르면 이 기기 안에서만 읽어 한 수씩 볼 수 있습니다. 파일은 어디에도 올라가지 않고, 마지막에 연 파일은 이 기기에 남습니다. 기보를 보다가 '추천 수 보기'를 누르면 그 자리의 엔진 추천과 평가가 나옵니다.</p>
+<p>기보 채점: 기보 목록의 '모두 채점'이나 보는 판의 '이 판 채점'을 누르면 수마다 엔진 평가를 붙이고, 판별로 한 수 평균 손해를 냅니다. 낮을수록 잘 둔 판이고, '잘 둔 판부터'로 줄을 세울 수 있습니다. 한 수에 0.12초씩만 읽는 빠른 채점이라 판끼리 비교하는 용도이며, 승부가 크게 기운 뒤의 수는 계산에서 뺍니다.</p>
 <p>놔보기: 지금 자리에서 초와 한의 수를 모두 직접 두어 봅니다. 둘 때마다 추천 수와 비교해 주고, 기록에는 남지 않습니다. '놔보기 끝내기'를 누르면 보던 자리로 돌아갑니다.</p>
 <p>진동 버튼을 켜면 수를 둘 때 휴대폰이 짧게 떨립니다. 기물을 잡는 수는 두 번 떨립니다. 안드로이드 휴대폰에서만 되고, 아이폰과 PC에서는 동작하지 않습니다.</p>
 <p>지난 대국: 직접 두기에서 내 수를 5번 넘게 둔 판을 최근 30판까지 이 기기에 저장합니다. 평균 손해는 내 수마다 추천보다 손해 본 정도의 평균이고(한 수에 최대 5.0까지만 반영), 연구판에서 가져와 시작한 앞부분은 계산에서 뺍니다. 상대가 약할수록 숫자가 좋게 나오니 같은 세기끼리 비교하세요.</p>
@@ -177,9 +178,9 @@ await ask({cmd:"uci\nsetoption name UCI_Variant value janggimodern\nsetoption na
 // 규칙: 0 빅장 없음(janggimodern) · 1 빅장은 비김(janggitraditional) · 2 빅장은 점수 판정(janggi)
 const VAR=["janggimodern","janggitraditional","janggi"],RULE=["빅장 없음","빅장은 비김","빅장은 점수 판정"];
 const rule=()=>E.rv?(E.rv.e.r||0):S.rule;
-const posi=mv=>{const v=VAR[rule()],pre=E.var==v?"":`setoption name UCI_Variant value ${v}\n`;E.var=v;return pre+`position fen ${bd()} w - - 0 1${mv.length?" moves "+mv.join(" "):""}\n`};
+const posi=(mv,b)=>{const v=VAR[rule()],pre=E.var==v?"":`setoption name UCI_Variant value ${v}\n`;E.var=v;return pre+`position fen ${b||bd()} w - - 0 1${mv.length?" moves "+mv.join(" "):""}\n`};
 function facing(g){let a,b;for(const t in g){if(g[t]=="K")a=t;if(g[t]=="k")b=t}if(!a||!b||a[0]!=b[0])return false;const p=+a.slice(1),q=+b.slice(1);for(let r=Math.min(p,q)+1;r<Math.max(p,q);r++)if(g[a[0]+r])return false;return true}
-async function think(mv,ms,sk){const L=await ask({cmd:`setoption name Skill Level value ${sk}\n`+posi(mv)+`go movetime ${ms}\n`});let v=null,b=null,pv=[];
+async function think(mv,ms,sk,fen){const L=await ask({cmd:`setoption name Skill Level value ${sk}\n`+posi(mv,fen)+`go movetime ${ms}\n`});let v=null,b=null,pv=[];
 for(const l of L){const t=l.split(" ");if(t[0]=="bestmove")b=t[1];const i=t.indexOf("score");if(i>0&&!/bound/.test(l)&&(!/multipv/.test(l)||/multipv 1 /.test(l))){v=t[i+1]=="mate"?(+t[i+2]>0?9999:-9999):+t[i+2];const j=t.indexOf("pv");if(j>0)pv=t.slice(j+1).filter(Boolean)}}return{b,v,pv}}
 async function legalOf(mv){const L=await ask({cmd:posi(mv)+"go perft 1\n"});return L.map(l=>/^((?:[a-i]\d+){2}): 1/.exec(l)).filter(Boolean).map(m=>m[1])}
 const isPass=m=>{const[a,b]=sp(m);return a==b};
@@ -252,7 +253,10 @@ const gLine=r=>{const s=gStat(r);return`상대 ${LV[r.lv]?LV[r.lv][0]:"?"} · ${
 function rpOpen(id){rpShow(GL.find(x=>x.id==id))}
 function rpShow(r){if(!r||!D)return;if(E.rv){S.me=E.rv.me0;E.rv=null}if(!E.rp)E.me0=S.me;E.kh=null;
 const lm={};for(const x of r.ls)lm[x[0]]=+x[1]||0;const root=[];let c=root;
-r.mv.forEach((m,i)=>{const mine=(i%2==0)==!r.me,d=lm[i],n={m,v:typeof r.es[i+1]=="number"?r.es[i+1]:null,g:0,rp:1,r:[r.kb?`기보에 적힌 ${i%2?"한":"초"}의 수입니다.`:i<r.n0?"연구판에서 가져와 시작한 수입니다.":!mine?"상대(AI)가 둔 수입니다.":d==null?"내 수: 평가 기록이 없습니다.":d<=20?"내 수: 좋은 수입니다.":`내 수: 추천보다 약 ${(Math.min(d,999)/100).toFixed(1)} 손해입니다${d>=100?" (큰 실수)":d>=50?" (실수)":""}.`]};
+const KG=r.kb?fenMap(r.b):null;
+r.mv.forEach((m,i)=>{const mine=(i%2==0)==!r.me,d=lm[i],bm=r.kb&&r.kb.bm&&r.kb.bm[i],kw=!r.kb||d==null?[]:[d<=20?"엔진이 보기에 좋은 수입니다.":`엔진 추천보다 약 ${(Math.min(d,999)/100).toFixed(1)} 손해입니다${d>=100?" (큰 실수)":d>=50?" (실수)":""}.`+(okM(bm)&&bm!=m&&KG[sp(bm)[0]]?` 추천은 ${mvName(KG,bm)}였습니다.`:"")];
+if(KG){const[a,b]=sp(m);if(a!=b){KG[b]=KG[a];delete KG[a]}}
+const n={m,v:typeof r.es[i+1]=="number"?r.es[i+1]:null,g:0,rp:1,r:[r.kb?`기보에 적힌 ${i%2?"한":"초"}의 수입니다.`:i<r.n0?"연구판에서 가져와 시작한 수입니다.":!mine?"상대(AI)가 둔 수입니다.":d==null?"내 수: 평가 기록이 없습니다.":d<=20?"내 수: 좋은 수입니다.":`내 수: 추천보다 약 ${(Math.min(d,999)/100).toFixed(1)} 손해입니다${d>=100?" (큰 실수)":d>=50?" (실수)":""}.`,...kw]};
 c.push(n);if(i==r.mv.length-1)n.end=r.res||"여기까지 두고 멈춘 판입니다";else{n.c=[];c=n.c}});
 E.rp=r;E.hmsg="";S.me=r.me?1:0;D={b:r.b,t:root};S.p=[];reset(null);$("bw").scrollIntoView({block:"start"})}
 function rpClose(open){if(!E.rp)return;if(E.rp.kb){E.ks=open;open=false}E.rp=null;E.kh=null;E.hs=open;S.me=E.me0;S.p=[];S.g=null;load(false)}
@@ -279,7 +283,7 @@ E.busy=0;if(S.g&&S.g!==G)turn();else if(S.g&&E.pend){const m=E.pend;E.pend=null;
 function khText(g,c){const K=E.kh;if(K.msg)return[K.msg];if(!K.b||K.b=="(none)")return["이 자리에서는 둘 수 있는 수가 없습니다."];
 const o=[`엔진 추천: ${mvName(g,K.b)}${K.v==null?"":" · 평가 "+ev(K.v)}`],nx=c[0]&&c[0].m;if(nx)o.push(nx==K.b?"실제로 둔 다음 수와 같습니다.":`실제로 둔 다음 수는 ${mvName(g,nx)}입니다.`);
 const h={...g},q=[];for(const m of K.pv.slice(0,4)){const[a,b]=sp(m);if(!h[a])break;q.push(mvName(h,m));if(a!=b){h[b]=h[a];delete h[a]}}if(q.length>1)o.push("엔진이 본 진행: "+q.join(" → "));return o}
-$("kh").onclick=async()=>{if(!D||S.g||E.busy)return;const mv=walk(999).L.map(q=>q.n.m),k=mv.length,same=()=>!S.g&&E.kh&&E.kh.k==k;E.busy=1;E.kh={k,msg:"추천 수를 계산하는 중입니다 (처음에는 엔진을 받느라 조금 걸립니다)"};draw();
+$("kh").onclick=async()=>{if(E.kg){$("km").textContent="채점 중에는 쓸 수 없습니다. 채점을 멈춘 뒤 눌러 주세요.";return}if(!D||S.g||E.busy)return;const mv=walk(999).L.map(q=>q.n.m),k=mv.length,same=()=>!S.g&&E.kh&&E.kh.k==k;E.busy=1;E.kh={k,msg:"추천 수를 계산하는 중입니다 (처음에는 엔진을 받느라 조금 걸립니다)"};draw();
 try{await boot();E.msg="";const r=await think(mv,1000,20);if(same())E.kh={k,b:r.b,v:r.v==null?null:(k%2?-r.v:r.v),pv:(r.pv||[]).filter(okM).slice(0,5)}}catch(x){if(same())E.kh={k,msg:"엔진을 불러오지 못했습니다. 새로고침한 뒤 다시 눌러 주세요."}}
 E.busy=0;if(S.g)turn();else draw()};
 // 기보 열기: 장기도사 기보(.gib)를 이 기기 안에서만 읽는다. 한 파일에 여러 판이 들어 있을 수 있다.
@@ -298,22 +302,41 @@ const ca=h["초포진"]||h["초차림"],ha=h["한포진"]||h["한차림"],all=Ob
 for(const c of cs){for(const q of hs){const b=`${q.toLowerCase()}/4k4/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/4K4/${c}`,r=gibMoves(tok,b);if(!best||r.mv.length>best.mv.length)best={b,...r};if(r.bad<0)break}if(best&&best.bad<0)break}
 if(!best||!best.mv.length)continue;const cut=s=>String(s||"").slice(0,40);
 out.push({t:cut(h["대회명"]),rd:cut(h["회전"]),dt:cut(h["대국일자"]),cp:cut(h["초대국자"]),hp:cut(h["한대국자"]),res:cut(h["대국결과"]),b:best.b,mv:best.mv,bad:best.bad})}return out}
+// 기보 채점: 자리마다 엔진 평가를 구해 x.e(초 기준, 둔 수의 개수별)와 x.bm(그 자리의 추천 수)에 담는다. 한 수의 손해 = 두기 전과 둔 뒤 평가의 차이.
+function kbLs(x){if(!x.e)return[];const o=[];for(let k=0;k<x.mv.length;k++){const a=x.e[k],b=x.e[k+1];if(a==null||b==null||Math.abs(a)>=600)continue;o.push([k,Math.max(0,Math.min(k%2?b-a:a-b,500))])}return o}
+function kbQ(x){if(!x.e)return null;const L=[[],[]];for(const[k,d]of kbLs(x))L[k%2].push(d);if(!L[0].length||!L[1].length)return null;const av=a=>a.reduce((p,q)=>p+q,0)/a.length/100,bl=a=>a.filter(d=>d>=100).length;return{ac:av(L[0]),ah:av(L[1]),bc:bl(L[0]),bh:bl(L[1])}}
+const kbQline=x=>{const q=kbQ(x);return q?`평균 손해 초 ${q.ac.toFixed(2)} · 한 ${q.ah.toFixed(2)} · 큰 실수 ${q.bc+q.bh}번`:x.e?"채점할 수가 너무 적은 판입니다.":""};
+async function kbGrade(list,one){if(E.kg||E.busy||S.g||!KB||!list.length){if(!E.kg&&(E.busy||S.g))$("km").textContent="두는 중이거나 계산 중일 때는 채점할 수 없습니다.";return}const K=KB,J={stop:0,msg:"엔진을 준비하는 중입니다"};E.kg=J;E.busy=1;$("km").textContent="";renderKb();let n=0;
+try{await boot();E.msg="";for(const i of list){const x=K.g[i],mv=x.mv.slice(0,140),e=[],bm=[];
+for(let k=0;k<=mv.length;k++){if(J.stop||S.g||KB!==K)break;const r=await think(mv.slice(0,k),120,20,x.b);e.push(r.v==null?null:(k%2?-r.v:r.v));bm.push(okM(r.b)?r.b:"-");
+if(k%8==0){J.msg=one?`채점하는 중입니다 (${k}/${mv.length}수)`:`채점하는 중입니다 (${n+1}/${list.length}판째, ${k}/${mv.length}수)`;const el=$("kp");if(el)el.textContent=J.msg;else $("km").textContent=J.msg}}
+if(e.length<=mv.length)break;while(e.length<x.mv.length+1)e.push(null);x.e=e;x.bm=bm.slice(0,x.mv.length);n++;saveKB()}}
+catch(x){$("km").textContent="엔진을 불러오지 못했습니다. 새로고침한 뒤 다시 눌러 주세요."}
+E.kg=null;E.busy=0;if(n)$("km").textContent=one?"채점했습니다. 수마다 평가와 손해가 붙었습니다.":`${n}판을 채점했습니다.${n<list.length?" 나머지는 멈췄습니다. 다시 누르면 이어서 합니다.":""}`;
+if(S.g){renderKb();turn();return}if(one&&n&&E.rp&&E.rp.kb&&KB===K&&E.rp.ki==list[0]){const p=S.p.length;kbOpen(list[0]);S.p=Array(p).fill(0);draw()}else{renderKb();if(D)draw()}}
+const okEv=x=>!x.e||(Array.isArray(x.e)&&x.e.length==x.mv.length+1&&x.e.every(v=>v===null||typeof v=="number"));
 const okK=x=>x&&typeof x.b=="string"&&/^[a-zA-Z0-9\/]{20,120}$/.test(x.b)&&Array.isArray(x.mv)&&x.mv.length&&x.mv.length<600&&x.mv.every(okM);
-let KB=null;try{const a=JSON.parse(localStorage.getItem("gwima_kb"));if(a&&Array.isArray(a.g)){const g=a.g.map(x=>({...x,mv:typeof x.mv=="string"?x.mv.split(" "):x.mv})).filter(okK);if(g.length)KB={name:String(a.name||"").slice(0,80),g}}}catch(e){}
-function saveKB(){try{localStorage.setItem("gwima_kb",JSON.stringify({name:KB.name,g:KB.g.map(x=>({...x,mv:x.mv.join(" ")}))}));return true}catch(e){try{localStorage.removeItem("gwima_kb")}catch(x){}return false}}
+let KB=null;try{const a=JSON.parse(localStorage.getItem("gwima_kb"));if(a&&Array.isArray(a.g)){const g=a.g.map(x=>({...x,mv:typeof x.mv=="string"?x.mv.split(" "):x.mv,bm:typeof x.bm=="string"?x.bm.split(" "):undefined})).filter(okK).map(x=>okEv(x)?x:{...x,e:undefined,bm:undefined});if(g.length)KB={name:String(a.name||"").slice(0,80),g}}}catch(e){}
+function saveKB(){try{localStorage.setItem("gwima_kb",JSON.stringify({name:KB.name,g:KB.g.map(x=>({...x,mv:x.mv.join(" "),bm:x.bm?x.bm.join(" "):undefined}))}));return true}catch(e){try{localStorage.removeItem("gwima_kb")}catch(x){}return false}}
 const kbForm=b=>{const r=b.split("/"),f=s=>({rnba1anbr:"마상마상",rbna1abnr:"상마상마",rnba1abnr:"마상상마",rbna1anbr:"상마마상"})[s.toLowerCase()]||"";return[f(r[9]),f(r[0])]};
 const kbLine=x=>{const[c,h]=kbForm(x.b);return`초 ${[x.cp,c].filter(Boolean).join(" ")||"?"} · 한 ${[x.hp,h].filter(Boolean).join(" ")||"?"} · ${x.mv.length}수${x.res?" · "+x.res:""}${x.dt?" · "+x.dt:""}`};
-function kbOpen(i){const x=KB&&KB.g[i];if(!x||!D)return;rpShow({id:"kb"+i,kb:x,ki:i,t:0,b:x.b,me:S.me,rule:S.rule,lv:S.lv,n0:0,mv:x.mv,ls:[],es:{},res:x.bad>=0?`기보의 ${x.bad+1}번째 수를 읽지 못해 여기까지만 보여줍니다`:x.res?`기보 끝 · ${x.res}`:"기보의 마지막 수입니다"})}
+function kbOpen(i){const x=KB&&KB.g[i];if(!x||!D)return;rpShow({id:"kb"+i,kb:x,ki:i,t:0,b:x.b,me:S.me,rule:S.rule,lv:S.lv,n0:0,mv:x.mv,ls:kbLs(x),es:x.e||{},res:x.bad>=0?`기보의 ${x.bad+1}번째 수를 읽지 못해 여기까지만 보여줍니다`:x.res?`기보 끝 · ${x.res}`:"기보의 마지막 수입니다"})}
 function renderKb(){$("kb").textContent=E.ks?"기보 닫기":KB?`기보 열기 (${KB.g.length}판 불러옴)`:"기보 열기 (.gib)";const el=$("ks");el.hidden=!E.ks;if(!E.ks)return;
-if(E.rp&&E.rp.kb){const x=E.rp.kb;el.innerHTML=`<p><b>보는 기보</b> ${E.rp.ki+1}. ${esc(x.t||"제목 없음")}${x.rd?" · "+esc(x.rd):""}<br>${esc(kbLine(x))}</p><p>'추천 수 보기'로 그 자리의 엔진 추천을, '놔보기'로 다른 수를 직접 두어 볼 수 있습니다.</p><div class="nav"><button data-a="p">이전 판</button><button data-a="n">다음 판</button><button data-a="l">목록으로</button></div>`;return}
+if(E.rp&&E.rp.kb){const x=E.rp.kb;el.innerHTML=`<p><b>보는 기보</b> ${E.rp.ki+1}. ${esc(x.t||"제목 없음")}${x.rd?" · "+esc(x.rd):""}<br>${esc(kbLine(x))}</p><p>'추천 수 보기'로 그 자리의 엔진 추천을, '놔보기'로 다른 수를 직접 두어 볼 수 있습니다.</p><p>${esc(kbQline(x)||"아직 채점하지 않은 판입니다. '이 판 채점'을 누르면 수마다 엔진 평가와 손해를 붙입니다.")}</p><div class="nav"><button data-a="p">이전 판</button><button data-a="n">다음 판</button><button data-a="l">목록으로</button><button data-a="g">${E.kg?"채점 멈추기":x.e?"다시 채점":"이 판 채점"}</button>${x.e?'<button data-a="m">다음 실수로</button>':""}</div>`;return}
 if(!KB){el.innerHTML=`<p>장기도사 기보 파일(.gib)을 고르면 이 휴대폰 안에서만 읽습니다. 한 파일에 여러 판이 들어 있어도 됩니다.</p><div class="nav"><button data-a="f">파일 고르기</button></div>`;return}
-const q=(E.kq||"").trim().toLowerCase(),idx=KB.g.map((x,i)=>i).filter(i=>{if(!q)return true;const x=KB.g[i];return(x.t+" "+x.rd+" "+kbLine(x)).toLowerCase().includes(q)}),show=idx.slice(0,80);
-if(!$("kq")||el.dataset.n!=KB.name){el.dataset.n=KB.name;el.innerHTML=`<p><b>${esc(KB.name)}</b> · ${KB.g.length}판</p><div class="nav"><button data-a="f">다른 파일 열기</button><button data-a="x">기보 지우기</button></div><input id="kq" type="search" placeholder="대회, 대국자, 차림으로 찾기" aria-label="기보 찾기"><div id="kl"></div>`;$("kq").value=E.kq||"";$("kq").oninput=e=>{E.kq=e.target.value;renderKb()}}
-$("kl").innerHTML=(idx.length?"":"<p>찾는 기보가 없습니다.</p>")+show.map(i=>{const x=KB.g[i];return`<button class="hg" data-k="${i}"><b>${i+1}. ${esc(x.t||"제목 없음")}${x.rd?" · "+esc(x.rd):""}</b><small>${esc(kbLine(x))}${x.bad>=0?" · 일부만 읽음":""}</small></button>`}).join("")+(idx.length>show.length?`<p>${idx.length}판 중 80판만 보입니다. 찾기 칸에 글자를 넣어 줄여 보세요.</p>`:"")}
+const done=KB.g.filter(x=>x.e).length;
+const q=(E.kq||"").trim().toLowerCase(),idx=KB.g.map((x,i)=>i).sort((a,b)=>{if(!E.ksort)return a-b;const p=kbQ(KB.g[a]),r=kbQ(KB.g[b]);return(p?(p.ac+p.ah)/2:99)-(r?(r.ac+r.ah)/2:99)||a-b}).filter(i=>{if(!q)return true;const x=KB.g[i];return(x.t+" "+x.rd+" "+kbLine(x)).toLowerCase().includes(q)}),show=idx.slice(0,80);
+const sig=KB.name+"|"+!!E.kg+"|"+!!E.ksort+"|"+(done>0);
+const kpT=E.kg?E.kg.msg:done?`${done}/${KB.g.length}판 채점됨. 숫자는 한 수 평균 손해이고 낮을수록 잘 둔 판입니다.`:`'모두 채점'을 누르면 판마다 얼마나 잘 뒀는지 점수를 매깁니다 (이 파일은 약 ${Math.max(1,Math.round(KB.g.reduce((a,x)=>a+Math.min(x.mv.length,140)+1,0)*.13/60))}분).`;
+if(!$("kq")||el.dataset.n!=sig){el.dataset.n=sig;el.innerHTML=`<p><b>${esc(KB.name)}</b> · ${KB.g.length}판</p><div class="nav"><button data-a="f">다른 파일 열기</button><button data-a="x">기보 지우기</button><button data-a="ga">${E.kg?"채점 멈추기":"모두 채점"}</button>${done?`<button data-a="s">${E.ksort?"원래 순서로":"잘 둔 판부터"}</button>`:""}</div><p id="kp" aria-live="polite"></p><input id="kq" type="search" placeholder="대회, 대국자, 차림으로 찾기" aria-label="기보 찾기"><div id="kl"></div>`;$("kq").value=E.kq||"";$("kq").oninput=e=>{E.kq=e.target.value;renderKb()}}
+$("kp").textContent=kpT;$("kl").innerHTML=(idx.length?"":"<p>찾는 기보가 없습니다.</p>")+show.map(i=>{const x=KB.g[i];return`<button class="hg" data-k="${i}"><b>${i+1}. ${esc(x.t||"제목 없음")}${x.rd?" · "+esc(x.rd):""}</b><small>${esc(kbLine(x))}${x.bad>=0?" · 일부만 읽음":""}${x.e?"<br>"+esc(kbQline(x)):""}</small></button>`}).join("")+(idx.length>show.length?`<p>${idx.length}판 중 80판만 보입니다. 찾기 칸에 글자를 넣어 줄여 보세요.</p>`:"")}
 $("kb").onclick=()=>{E.ks=!E.ks;$("km").textContent="";renderKb()};
 $("ks").onclick=e=>{const g=e.target.closest("[data-k]");if(g)return kbOpen(+g.dataset.k);const b=e.target.closest("[data-a]");if(!b)return;const k=b.dataset.a;
 if(k=="f")$("kf").click();else if(k=="x"){KB=null;E.kq="";try{localStorage.removeItem("gwima_kb")}catch(x){}$("km").textContent="불러온 기보를 지웠습니다.";renderKb()}
-else if(k=="l")rpClose(true);else if(E.rp&&E.rp.kb){const i=E.rp.ki+(k=="n"?1:-1);if(KB&&KB.g[i])kbOpen(i);else{$("km").textContent=k=="n"?"마지막 판입니다.":"첫 판입니다."}}};
+else if(k=="l")rpClose(true);else if(k=="s"){E.ksort=!E.ksort;renderKb()}else if(k=="ga"){if(E.kg)E.kg.stop=1;else kbGrade(KB.g.map((x,i)=>i).filter(i=>!KB.g[i].e))}
+else if(k=="g"){if(E.kg)E.kg.stop=1;else if(E.rp&&E.rp.kb)kbGrade([E.rp.ki],1)}
+else if(k=="m"){const r=E.rp;if(!r||!r.kb||S.g)return;const n=S.p.length,a=r.ls.filter(x=>x[1]>=50).map(x=>x[0]);if(!a.length){$("km").textContent="이 판에는 0.5 넘게 손해 본 수가 없습니다.";return}const j=a.find(x=>x>=n);$("km").textContent=j==null?"마지막 실수까지 봤습니다. 처음 실수로 돌아갑니다.":"";S.p=Array((j==null?a[0]:j)+1).fill(0);draw()}
+else if(E.rp&&E.rp.kb){const i=E.rp.ki+(k=="n"?1:-1);if(KB&&KB.g[i])kbOpen(i);else{$("km").textContent=k=="n"?"마지막 판입니다.":"첫 판입니다."}}};
 $("kf").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const M=$("km");try{if(f.size>8e6)throw Error("big");const buf=await f.arrayBuffer();let t;
 try{t=new TextDecoder("utf-8",{fatal:true}).decode(buf)}catch(x){t=new TextDecoder("euc-kr").decode(buf)}
 const g=gibParse(t);if(!g.length){M.textContent="기보를 찾지 못했습니다. 장기도사 기보 파일(.gib)이 맞는지 확인하세요.";return}
