@@ -545,7 +545,7 @@ $("mine").innerHTML=FM.map(q=>`<option value="${q[0]}">${q[1]}</option>`).join("
 $("mine").onchange=e=>{if(E.rv){S.me=E.rv.me0;E.rv=null;S.g=null}if(E.rp){S.me=E.me0;E.rp=null}S.f=e.target.value;S.k=S.f=="g"?"gd":"gs";fillFace();S.p=[];load(!!S.g)};
 $("face").onchange=e=>{if(E.rv){S.me=E.rv.me0;E.rv=null;S.g=null}if(E.rp){S.me=E.me0;E.rp=null}S.k=e.target.value;S.p=[];load(!!S.g)};
 async function load(again){const k=key(),G=S.g;S.g=null;D=null;$("now").textContent="분석을 불러오는 중입니다";$("face").value=S.k;$("mine").value=S.f;
-try{const r=await fetch(k+".json");if(!r.ok)throw 0;const j=await r.json();if(k!=key())return;D=j;(UA[k]||[]).forEach(a=>uaPut(a.mv,a.line,a.v,a.d));S.p.length=Math.min(S.p.length,walk(999).L.length);if(again)reset([]);else if(G)reset(G.mv,G.id?G:undefined);else draw()}
+try{const r=await fetch(k+".json");if(!r.ok)throw 0;const j=await r.json();if(k!=key())return;D=j;(function f(ns){for(const n of ns){if(n.r)n.r=n.r.filter(x=>!/^이 수를 둔 판의 결과/.test(x));if(n.c)f(n.c)}})(D.t);(UA[k]||[]).forEach(a=>uaPut(a.mv,a.line,a.v,a.d));S.p.length=Math.min(S.p.length,walk(999).L.length);if(again)reset([]);else if(G)reset(G.mv,G.id?G:undefined);else draw()}
 catch(e){if(k==key())$("now").textContent="분석 자료를 불러오지 못했습니다. 새로고침해 주세요."}}
 {const d0=draw,ST=/^기보 \d|^이 수를 둔 판|^엔진 추천과/;draw=function(){d0();const z=$("rz");
 if(!S.g&&D&&!E.qz){const w=walk(999),n=w.L.length,c=w.c;if(E.rzk!=n){E.rzk=n;E.rzi=0}
