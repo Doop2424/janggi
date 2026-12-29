@@ -82,7 +82,7 @@ details{border-top:1px solid var(--rule);padding:12px 0;font-size:14px;color:var
 <p>기보 채점: 기보 목록의 '모두 채점'이나 보는 판의 '이 판 채점'을 누르면 수마다 엔진 평가를 붙이고, 판별로 한 수 평균 손해를 냅니다. 낮을수록 잘 둔 판이고, '잘 둔 판부터'로 줄을 세울 수 있습니다. 한 수에 0.12초씩만 읽는 빠른 채점이라 판끼리 비교하는 용도이며, 승부가 크게 기운 뒤의 수는 계산에서 뺍니다.</p>
 <p>평가 수치는 어떻게 나오나: 엔진은 한 자리를 볼 때 기물 점수만 세지 않고, 많은 대국 자리로 학습한 신경망(NNUE)에 판 전체의 기물 배치를 넣어 점수 하나를 얻습니다. 그다음 내 수와 상대 응수를 여러 수 앞까지 가지 쳐 보고, 서로 가장 좋은 수만 둔다고 했을 때 도달하는 자리의 점수를 지금 자리의 평가로 삼습니다. 승률은 이 점수를 정해진 식으로 환산한 추정값입니다(+1.00이면 약 59%, +3.00이면 약 75%). 실제 승패 통계가 아닙니다.</p>
 <p>상대 수 자동: '상대 수: 자동으로 둠'으로 바꾸면 연구 화면에서 내가 수를 둔 뒤 상대가 가장 많이 둔 수(1번 후보)를 알아서 둡니다. 추천 수 두기, 판에서 직접 고르기, 가리고 맞히기 모두에 적용됩니다. '이전'은 내 차례 자리까지 두 수를 한 번에 되돌립니다. '내가 고름'으로 두면 지금처럼 상대 수도 직접 고릅니다. 직접 두기와 기보 보기에는 적용되지 않습니다.</p>
-<p>가리고 맞히기: 켜면 연구 화면에서 내 차례의 후보 번호와 목록이 가려집니다. 판에서 기물과 갈 자리를 눌러 다음 수를 먼저 두어 보고, 후보에 있으면 그 수로 진행하고 없으면 후보와 이유가 나타납니다. 맞히면 판 아래 상자에 방금 맞힌 수의 이유가 나오고, '상대 차례 후보 보기'를 누르거나 다음 수를 두면 넘어갑니다. 상대 차례는 가리지 않습니다. 기보 보기에서는 쓰지 않습니다.</p>
+<p>가리고 맞히기: 켜면 연구 화면에서 내 차례의 후보 번호와 목록이 가려집니다. 판에서 기물과 갈 자리를 눌러 다음 수를 먼저 두어 보고, 후보에 있으면 그 수로 진행하고 없으면 후보와 이유가 나타납니다. 맞히면 판 아래 상자에 방금 맞힌 수의 이유가 나옵니다. 상대 수가 자동이면 잠시 뒤 상대가 두고, 이유는 다음 수를 둘 때까지 남아 있습니다. 상대 수를 내가 고르는 설정이면 '상대 차례 후보 보기'를 눌러 넘어갑니다. 상대 차례는 가리지 않습니다. 기보 보기에서는 쓰지 않습니다.</p>
 <p>수읽기에서 고른 수 넣기: 연구 화면에서 수읽기 후보를 고른 뒤 '이 수를 연구판에 넣기'를 누르면 그 수와 예상 수순이 연구판 후보에 '내가 넣은 수'로 추가되고 그 수로 진행합니다. 이 기기에 저장되어 다음에 열어도 남고, '내가 넣은 수 지우기'로 그 대진에서 넣은 수를 모두 지웁니다. 직접 두기에서는 '이 수 두기'로 바로 둡니다.</p>
 <p>포진 수와 대응 수: 기보 기반 후보에는 그 수가 상대 수와 상관없이 두는 '포진 수'인지, 상대의 바로 앞 수에 맞춘 '대응 수'인지가 붙습니다. 같은 자리에서 상대가 다른 수를 둔 갈래(10판 이상)를 찾아, 그 갈래에서도 같은 수를 가장 많이(60% 이상) 두면 포진 수, 다른 수를 가장 많이 두면 대응 수, 섞여 있으면 '갈림 수'로 적습니다. 견줄 갈래가 없으면 표시하지 않습니다. 20수까지만 붙습니다.</p>
 <p>이유 상자 줄이기: 판 아래 이유 상자는 3줄만 먼저 보이고, '이유 더 보기'를 누르면 나머지가 펼쳐집니다. 펼친 상태는 다시 줄일 때까지 유지됩니다.</p>
@@ -521,16 +521,16 @@ $("ru").onclick=()=>{S.rule=(S.rule+1)%3;if(S.g&&!E.rv)reset(S.g.mv.slice(),carr
 function tap(t){if(E.pend||!E.legal.length)return;const m=E.sel&&E.legal.find(q=>{const[a,b]=sp(q);return a==E.sel&&b==t&&a!=b});if(m)return put(m);E.sel=E.legal.some(q=>sp(q)[0]==t&&!isPass(q))&&E.sel!=t?t:null;draw()}
 const go=i=>{if(!D)return;const w=walk(999);if(w.c[i]){sndMove(w.g,w.c[i].m);S.p.push(i);draw()}},back=()=>{clearTimeout(E.aot);S.p.pop();if(S.ao&&!E.rp&&S.p.length&&(S.p.length%2==0)==!!S.me)S.p.pop();E.qm=null;draw()};
 // 상대 수 자동: 연구 화면에서 상대 차례가 되면 가장 많이 둔 수(1번 후보)를 잠시 뒤 대신 둔다.
-function auto(){clearTimeout(E.aot);if(!S.ao||S.g||E.rp||E.rv||!D)return;const n=S.p.length;if((n%2==0)!=!!S.me||(E.qm&&E.qm.k==n))return;E.aot=setTimeout(()=>{if(!S.ao||S.g||E.rp||E.rv||S.p.length!=n)return;const w=walk(999);if(w.c[0]){sndMove(w.g,w.c[0].m);S.p.push(0);draw()}},750)}
+function auto(){clearTimeout(E.aot);if(!S.ao||S.g||E.rp||E.rv||!D)return;const n=S.p.length;if((n%2==0)!=!!S.me)return;E.aot=setTimeout(()=>{if(!S.ao||S.g||E.rp||E.rv||S.p.length!=n)return;const w=walk(999);if(w.c[0]){sndMove(w.g,w.c[0].m);S.p.push(0);draw()}},E.qm&&E.qm.k==n?1400:750)}
 $("bd").onclick=e=>{if(!S.g&&E.qz){const z=e.target.closest("[data-t]");if(!z)return;const t=z.dataset.t,w=walk(999),n=w.L.length,q=w.g[t];
 if(q&&(q<"a")==(n%2==0)){E.qs=E.qs==t?null:t;draw();return}if(!E.qs)return;const m=E.qs+t,i=w.c.findIndex(k=>k.m==m);E.qs=null;
-if(i>=0){E.qm={k:n+1,msg:i?`맞았습니다. 기보·분석의 ${i+1}번 후보입니다. 이전으로 돌아가면 1번 후보도 볼 수 있습니다.`:"맞았습니다. 1번 후보입니다."};go(i)}
-else{E.qr={k:n,msg:"후보에 없는 수입니다. 아래 후보와 이유를 읽어 보세요."};draw()}return}
+if(i>=0){E.qm={k:n+1,keep:S.ao?n+2:-1,msg:i?`맞았습니다. 기보·분석의 ${i+1}번 후보입니다. 이전으로 돌아가면 1번 후보도 볼 수 있습니다.`:"맞았습니다. 1번 후보입니다."};go(i)}
+else{E.qm=null;E.qr={k:n,msg:"후보에 없는 수입니다. 아래 후보와 이유를 읽어 보세요."};draw()}return}
 if(S.g){const z=e.target.closest("[data-t]");if(z)tap(z.dataset.t);return}const q=e.target.closest("[data-i]");if(q)go(+q.dataset.i)};
 try{$("more").open=localStorage.getItem("gwima_more")=="1"}catch(e){}$("more").ontoggle=()=>{try{localStorage.setItem("gwima_more",$("more").open?"1":"0")}catch(e){}};
 $("ao").onclick=()=>{S.ao=S.ao?0:1;if(D)draw();else save()};
 $("qz").onclick=()=>{S.q=S.q?0:1;E.qs=null;E.qr=null;E.qm=null;if(D)draw();else save()};
-$("cs").onclick=e=>{if(e.target.id=="qa"){E.qr={k:walk(999).L.length,msg:""};E.qs=null;draw();return}const q=e.target.closest("[data-i]");if(q)go(+q.dataset.i)};
+$("cs").onclick=e=>{if(e.target.id=="qa"){E.qm=null;E.qr={k:walk(999).L.length,msg:""};E.qs=null;draw();return}const q=e.target.closest("[data-i]");if(q)go(+q.dataset.i)};
 $("path").onclick=e=>{const q=e.target.closest("[data-k]");if(q&&!S.g){S.p.length=+q.dataset.k;draw()}};
 const far=k=>{if(!D)return;let c=walk(999).c;let moved=0;while(c&&c.length&&k--){S.p.push(0);c=c[0].c;moved=1}if(moved){snd(false);hap(false)}draw()};
 $("f10").onclick=()=>far(10);$("end").onclick=()=>far(999);$("b10").onclick=()=>{if(D){S.p=S.p.slice(0,-10);draw()}};
@@ -555,12 +555,14 @@ async function load(again){const k=key(),G=S.g;S.g=null;D=null;$("now").textCont
 try{const r=await fetch(k+".json");if(!r.ok)throw 0;const j=await r.json();if(k!=key())return;D=j;(function f(ns){for(const n of ns){if(n.r)n.r=n.r.filter(x=>!/^이 수를 둔 판의 결과/.test(x));if(n.c)f(n.c)}})(D.t);(UA[k]||[]).forEach(a=>uaPut(a.mv,a.line,a.v,a.d));S.p.length=Math.min(S.p.length,walk(999).L.length);if(again)reset([]);else if(G)reset(G.mv,G.id?G:undefined);else draw()}
 catch(e){if(k==key())$("now").textContent="분석 자료를 불러오지 못했습니다. 새로고침해 주세요."}}
 {const d0=draw,ST=/^기보 \d|^이 수를 둔 판|^엔진 추천과/;draw=function(){d0();auto();const z=$("rz");
+if(!S.g&&D&&E.qm){const w=walk(999),n=w.L.length,q=E.qm;if(q.k==n)q.lab=$("now").innerHTML;
+if((q.k==n||q.keep==n)&&w.L[q.k-1]){const k=w.L[q.k-1].n,rs=(k.r||[]).filter(r=>!ST.test(r)).concat((k.r||[]).filter(r=>ST.test(r))),cut=E.rzx||rs.length<=4?rs.length:3;
+z.innerHTML=`<b>${esc(q.msg)}</b><span class="rl">방금 맞힌 수: ${q.lab||""}</span><ul>`+rs.slice(0,cut).map(r=>`<li>${txt(r)}</li>`).join("")+"</ul>"+(rs.length>4?`<button id="rzm">${E.rzx?"이유 줄이기":`이유 더 보기 (${rs.length-3}줄)`}</button>`:"")
++(q.keep==n?`<span class="rl">상대가 둔 수: ${esc($("now").textContent.replace(/^\d+수 [초한] /,"").replace(/ · .*$/,""))}. 다음 수를 맞혀 보세요.</span>`:S.ao?`<span class="rl">상대가 곧 둡니다…</span>`:`<button id="rzq">상대 차례 후보 보기</button>`);return}}
 if(!S.g&&D&&!E.qz){const w=walk(999),n=w.L.length,c=w.c;if(E.rzk!=n){E.rzk=n;E.rzi=0}
-if(E.qm&&E.qm.k==n&&n){const k=w.L[n-1].n,rs=(k.r||[]).filter(r=>!ST.test(r)).concat((k.r||[]).filter(r=>ST.test(r)));
-z.innerHTML=`<b>${esc(E.qm.msg)}</b><span class="rl">방금 맞힌 수: ${$("now").innerHTML}</span><ul>`+rs.map(r=>`<li>${txt(r)}</li>`).join("")+`</ul><button id="rzq">${S.ao?"상대 수 두고 계속":"상대 차례 후보 보기"}</button>`;return}
 if(c.length&&c.some(k=>k.r&&k.r.length)){const i=Math.min(E.rzi||0,c.length-1),k=c[i];
 z.innerHTML=(n?`<span class="rl">방금 ${$("now").innerHTML}</span>`:"")+`<div class="rt"><span>${n%2==0!=!!S.me?"내":"상대"} 차례 · 다음 ${c.length>1?"후보":"수"}의 이유</span>`+(c.length>1?c.slice(0,5).map((q,j)=>`<button data-z="${j}" class="${j==i?"on":""}" aria-label="${j+1}번 후보 이유">${j+1}</button>`).join(""):"")+`</div><b>${i+1}. ${mv(k,w.g[sp(k.m)[0]])}${k.v==null?"":" · "+ev(k.v)}</b><ul>`+(()=>{const rs=(k.r||[]).filter(r=>!ST.test(r)).concat((k.r||[]).filter(r=>ST.test(r))),cut=E.rzx||rs.length<=4?rs.length:3;return rs.slice(0,cut).map(r=>`<li>${txt(r)}</li>`).join("")+"</ul>"+(rs.length>4?`<button id="rzm">${E.rzx?"이유 줄이기":`이유 더 보기 (${rs.length-3}줄)`}</button>`:"")})();return}}
 z.innerHTML="<b>"+$("now").innerHTML+"</b><ul>"+$("why").innerHTML+"</ul>"};
-$("rz").onclick=e=>{if(e.target.id=="rzq"){E.qm=null;if(S.ao)go(0);else draw();return}if(e.target.id=="rzm"){E.rzx=!E.rzx;draw();return}const q=e.target.closest("[data-z]");if(q){E.rzi=+q.dataset.z;draw()}}}
+$("rz").onclick=e=>{if(e.target.id=="rzq"){E.qm=null;draw();return}if(e.target.id=="rzm"){E.rzx=!E.rzx;draw();return}const q=e.target.closest("[data-z]");if(q){E.rzi=+q.dataset.z;draw()}}}
 load(false);cloud();
 }</script></body></html>
