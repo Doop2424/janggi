@@ -108,7 +108,7 @@ details{border-top:1px solid var(--rule);padding:12px 0;font-size:14px;color:var
 <p>추천 수만 따라가면 20수 뒤로도 엔진끼리 둔 한 판이 이어집니다(한 수 2초). 외울 정석이 아니라 참고용 예시입니다.</p>
 <p>직접 두기는 같은 엔진을 이 화면 안에서 돌립니다. 처음 한 번 약 12MB를 받습니다. 200수가 되거나 양쪽이 연달아 쉬면 기물 점수(한 덤 1.5점)로 판정합니다.</p>
 <p>규칙 버튼으로 빅장을 고릅니다(없음 / 비김 / 점수 판정). 연구판의 저장된 수순과 평가는 빅장 없는 규칙으로 분석한 것입니다.</p>
-<p>내 실수 다시 풀기: 직접 두기에서 추천보다 0.5 넘게 손해 본 자리를 최대 60개까지 모아 둡니다. 로그인한 상태면 본인만 볼 수 있는 계정 공간에도 저장해 다른 기기에서 이어집니다. '이유 보기'의 진행은 엔진이 본 수순이고, 기물 교환은 그 수순 5수 안에서 센 것입니다. 추천과 차이 0.2 이내의 수를 두면 맞은 것으로 보고 목록에서 뺍니다.</p>
+<p>내 실수 다시 풀기: 직접 두기에서 추천보다 0.5 넘게 손해 본 자리를 최대 60개까지 모아 둡니다. 로그인한 상태면 본인만 볼 수 있는 계정 공간에도 저장해 다른 기기에서 이어집니다. '이유 보기'의 진행은 엔진이 본 수순이고, 기물 교환은 그 수순 5수 안에서 센 것입니다. 문제는 두 종류입니다. 4수 안에 기물을 잃거나 외통으로 이어지는 실수는 더 좋은 수를 찾는 문제이고, 추천과 차이 0.2 이내면 맞은 것으로 봅니다. 서서히 밀리는 실수는 이어 두기로 나옵니다. 그 자리부터 상대 AI(직접 두기에서 고른 세기)와 내 수 10번을 두고, 형세가 시작보다 1.0 넘게 나빠지지 않았거나 내가 3.0 이상 앞서 있으면 통과입니다. 한 수에 3.0 이상 손해 보면 거기서 멈춥니다. 통과하면 목록에서 빠지고, 못 지키면 이틀 뒤에 다시 나옵니다.</p>
 <p>엔진은 GPLv3 소프트웨어입니다. <a href="https://github.com/fairy-stockfish/Fairy-Stockfish" style="color:inherit">원본 소스</a>, <a href="engine-source-changes.txt" style="color:inherit">이 화면용 변경 내역</a></p></details></div></div>
 <script>{
 // 초의 붓글씨: Yuji Boku 글꼴(SIL OFL 1.1)의 윤곽선 [경로, 중심x, 중심y, 크기]
@@ -183,8 +183,8 @@ $("bd").innerHTML=hit;render(h);
 {let pc=0,ph=1.5;for(const t in g){const q=g[t];q<"a"?pc+=val[q.toLowerCase()]:ph+=val[q]}
 const u0=L[n-1],v=S.g?E.ev:E.kh&&E.kh.k==n&&E.kh.v!=null?E.kh.v:u0&&u0.n.v!=null?u0.n.v:c[0]&&c[0].v!=null?c[0].v:null,w=v==null?50:wp(v);
 $("sp").innerHTML=`기물 점수: <b class="C">초 ${pc}점</b> · <b class="H">한 ${ph}점</b> (한은 덤 1.5점 포함)`;$("wc").style.width=w+"%";
-$("wt").innerHTML=v==null?(E.rv&&E.rv.pz?"":!S.g&&E.rp&&E.rp.kb?"추정 승률: '추천 수 보기'를 누르면 나옵니다":"추정 승률: 계산 중"):`추정 승률: <b class="C">초 ${w}%</b> · <b class="H">한 ${100-w}%</b> (평가 ${ev(v)})`}
-$("sn").hidden=$("sn2").hidden=!!S.g;if(E.rp&&!E.mo){E.mo=1;$("more").open=true}if(!E.rp)E.mo=0;$("pn").hidden=!S.g||!!E.rv;$("rn").hidden=!E.rv;$("rw").hidden=$("rd").hidden=!!(E.rv&&E.rv.pz);$("rvb").hidden=!!E.rv;$("rvb").textContent=EL.length?`내 실수 다시 풀기 (${EL.length}문제)`:"내 실수 다시 풀기 (아직 없음)";$("lv").textContent="상대: "+LV[S.lv][0];$("ru").textContent="규칙: "+RULE[S.rule];
+$("wt").innerHTML=v==null?(E.rv&&E.rv.pz?"":E.rv&&E.rv.long?"추정 승률: 이어 두기가 끝나면 나옵니다":!S.g&&E.rp&&E.rp.kb?"추정 승률: '추천 수 보기'를 누르면 나옵니다":"추정 승률: 계산 중"):`추정 승률: <b class="C">초 ${w}%</b> · <b class="H">한 ${100-w}%</b> (평가 ${ev(v)})`}
+$("sn").hidden=$("sn2").hidden=!!S.g;if(E.rp&&!E.mo){E.mo=1;$("more").open=true}if(!E.rp)E.mo=0;$("pn").hidden=!S.g||!!E.rv;$("rn").hidden=!E.rv;$("rw").hidden=$("rd").hidden=!!(E.rv&&E.rv.pz);$("ra").hidden=!!(E.rv&&E.rv.long);if(E.rv&&E.rv.long&&!E.rv.view&&E.rv.T&&E.rv.T.n&&!E.rv.T.end)$("rw").hidden=true;$("rvb").hidden=!!E.rv;$("rvb").textContent=EL.length?`내 실수 다시 풀기 (${(k=>k<EL.length?`오늘 ${k} / 전체 ${EL.length}`:EL.length+"문제")(EL.filter(isDue).length)})`:"내 실수 다시 풀기 (아직 없음)";$("lv").textContent="상대: "+LV[S.lv][0];$("ru").textContent="규칙: "+RULE[S.rule];
 const u=L[n-1];$("now").innerHTML=u?`${n}수 <span class="${u.pc<"a"?"C":"H"}">${u.pc<"a"?"초":"한"}</span> ${mv(u.n,u.pc)}${u.n.v!=null?" · "+ev(u.n.v):""}`:"첫수를 골라 보세요";
 $("why").innerHTML=u?u.n.r.map(r=>`<li>${txt(r)}</li>`).join(""):"<li>판의 번호나 아래 후보를 누르면 그 수로 진행합니다.</li>";
 if(!S.g&&E.kh&&E.kh.k==n)$("why").innerHTML+=khText(g,c).map(t=>`<li>${txt(t)}</li>`).join("");
@@ -239,7 +239,7 @@ const save=()=>{try{localStorage.setItem("gwima",JSON.stringify(E.rv?{...S,me:E.
 // 실수 모음: 직접 두기에서 추천보다 0.5 넘게 손해 본 자리 {b:시작 배치, me:내 편, mv:그 자리까지의 수, bad:내가 둔 수, d:손해, pv:엔진이 본 다음 진행, r:규칙, t:기록 시각, s:계정에 저장됨}
 const okM=m=>typeof m=="string"&&/^[a-i](10|[1-9])[a-i](10|[1-9])$/.test(m);
 const okE=e=>e&&typeof e.b=="string"&&/^[a-zA-Z0-9\/]{20,120}$/.test(e.b)&&Array.isArray(e.mv)&&e.mv.length<400&&e.mv.every(okM)&&okM(e.bad)&&typeof e.d=="number";
-const cleanE=e=>({b:e.b,me:e.me?1:0,mv:[...e.mv],bad:e.bad,d:e.d,r:[0,1,2].includes(e.r)?e.r:0,t:+e.t||0,...(Array.isArray(e.pv)&&e.pv.length&&e.pv.every(okM)?{pv:e.pv.slice(0,6)}:{})});
+const cleanE=e=>({b:e.b,me:e.me?1:0,mv:[...e.mv],bad:e.bad,d:e.d,r:[0,1,2].includes(e.r)?e.r:0,t:+e.t||0,...(Array.isArray(e.pv)&&e.pv.length&&e.pv.every(okM)?{pv:e.pv.slice(0,6)}:{}),...(+e.due>0?{due:+e.due}:{})});
 const eid=e=>{const s=e.b+"|"+e.mv.join(" ");let p=5381,q=52711;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);p=(Math.imul(p,33)^c)>>>0;q=(Math.imul(q,31)+c)>>>0}return"e"+p.toString(36)+q.toString(36)};
 let EL=[],DEL=[];const CL={db:null,uid:null,ok:0};
 try{const a=JSON.parse(localStorage.getItem("gwima_err"));if(Array.isArray(a))EL=a.filter(okE).map(e=>({...cleanE(e),...(e.s?{s:1}:{})}))}catch(e){}
@@ -269,10 +269,16 @@ if(!e.pv){E.busy=1;E.msg="이유를 계산하는 중입니다";E.note=[];draw();
 if(!e.pv){E.msg="이유를 계산하지 못했습니다";E.note=["'다시 풀기'를 누르면 문제로 돌아갑니다."];draw();return}
 E.line=e.pv.slice(0,3);E.msg="실전에서 둔 수가 나쁜 이유";E.note=[...lineInfo(S.g.mv,e.pv),"판 위의 번호 순서로 이어집니다. '다시 풀기'를 누르면 문제로 돌아갑니다."];draw()}
 const mvName=(g,x)=>{const[a,b]=sp(x);return isPass(x)?"한 수 쉼":`{${a}}${nm(g[a])} → {${b}}`};
-function rvOpen(i){if(!EL.length){const R=E.rv;if(R){S.me=R.me0;E.rv=null;reset(R.g0?R.g0.mv:null)}$("rvm").textContent="모아 둔 실수를 모두 풀었습니다.";return}
-const R=E.rv,e=EL[i%EL.length];E.rv={e,i:i%EL.length,me0:R?R.me0:S.me,g0:R?R.g0:S.g,shown:0,base:null,legal:[]};S.me=e.me?1:0;$("rvm").textContent="";reset(e.mv.slice())}
+// 실수의 종류: 바로 당하는 실수(4수 안에 기물을 잃거나 외통)는 한 수 찾기, 나머지는 그 자리부터 내 수 10번을 이어 둔다.
+const LN=10,DUE=2*864e5,isDue=e=>!(e.due>Date.now());
+function isLong(e){if(e.d>=4500)return false;if(!e.pv||!e.pv.length)return true;const g={};e.b.split("/").forEach((row,i)=>{let x=0;for(const c of row){if(/\d/.test(c))x+=+c;else g[String.fromCharCode(97+x++)+(10-i)]=c}});
+let net=0;const mvp=m=>{const[a,b]=sp(m),q=a!=b&&g[b]?val[g[b].toLowerCase()]||0:0;if(a!=b){g[b]=g[a];delete g[a]}return q};
+for(const m of e.mv)mvp(m);net-=mvp(e.bad);e.pv.slice(0,4).forEach((m,i)=>{if(g[sp(m)[0]])net+=(i%2?-1:1)*mvp(m)});return net<2}
+function rvPick(i){const n=EL.length;for(let j=0;j<n;j++)if(isDue(EL[(i+j)%n]))return(i+j)%n;let k=0;EL.forEach((e,j)=>{if(e.due<EL[k].due)k=j});return k}
+function rvOpen(i){if(EL.length)i=rvPick(i%EL.length);if(!EL.length){const R=E.rv;if(R){S.me=R.me0;E.rv=null;reset(R.g0?R.g0.mv:null)}$("rvm").textContent="모아 둔 실수를 모두 풀었습니다.";return}
+const R=E.rv,e=EL[i%EL.length];E.rv={e,i:i%EL.length,me0:R?R.me0:S.me,g0:R?R.g0:S.g,shown:0,base:null,legal:[],long:isLong(e)};S.me=e.me?1:0;$("rvm").textContent=isDue(e)?"":"오늘 풀 문제는 다 풀었습니다. 며칠 뒤에 낼 문제를 미리 보여 드립니다.";reset(e.mv.slice())}
 function rvClose(){const R=E.rv;if(!R)return;S.me=R.me0;E.rv=null;reset(R.g0?R.g0.mv:null)}
-async function rvTurn(){if(E.rv&&E.rv.pz){if(S.g)pzTurn();return}if(E.busy||!S.g||!E.rv||E.rv.view)return;E.busy=1;const R=E.rv,G=S.g,e=R.e,mv=G.mv,live=()=>E.rv===R&&S.g===G;E.sel=null;try{await boot();
+async function rvTurn(){if(E.rv&&E.rv.pz){if(S.g)pzTurn();return}if(E.busy||!S.g||!E.rv||E.rv.view)return;if(E.rv.long)return rvLong();E.busy=1;const R=E.rv,G=S.g,e=R.e,mv=G.mv,live=()=>E.rv===R&&S.g===G;E.sel=null;try{await boot();
 if(mv.length==e.mv.length){if(!R.base){E.legal=[];E.msg="문제를 준비하는 중입니다";draw();const legal=await legalOf(mv),base=await think(mv,700,20);if(live()){R.legal=legal;R.base=base;E.ev=base.v==null?null:(e.me?-base.v:base.v)}}
 if(live()){E.legal=R.legal;E.msg=`복기 ${R.i+1}/${EL.length} · ${mv.length%2?"한":"초"} 차례, 더 좋은 수를 찾아보세요`;const g=gameWalk().g;
 if(!E.note.length)E.note=[`실전에서는 ${mvName(g,e.bad)}를 두어 약 ${e.d>=5000?"승부가 바뀔 만큼":(e.d/100).toFixed(1)} 손해를 봤습니다.`,"기물을 눌러 다른 수를 두어 보세요. 왜 나쁜지는 '이유 보기'에 나옵니다."];draw()}}
@@ -282,6 +288,27 @@ else if(ok){E.msg="맞았습니다";E.note=[`${mvName(g,m)}: 좋은 수입니다
 else{E.msg="아직 손해가 있습니다";E.note=[`${mvName(g,m)}: 추천보다 ${d>=5000?"크게":"약 "+(d/100).toFixed(1)} 손해입니다.`,"'다시 풀기'로 다른 수를 찾거나 '정답 보기'를 누르세요."]}draw()}}
 }catch(x){E.msg="엔진을 불러오지 못했습니다. 새로고침한 뒤 다시 눌러 주세요.";E.note=[String(x&&x.message||x).slice(0,160)];draw()}
 E.busy=0;if(S.g&&S.g!==G)turn();else if(S.g&&E.pend){const m=E.pend;E.pend=null;put(m)}}
+// 이어 두기: 실수한 자리부터 상대 AI와 내 수 10번을 두고, 형세를 시작할 때와 견준다.
+async function rvLong(){const R=E.rv,G=S.g,e=R.e,live=()=>E.rv===R&&S.g===G&&!R.view;E.busy=1;E.sel=null;E.hint=null;if(G.mv.length==e.mv.length||!R.T)R.T={n:0,v0:null,w:null,base:null,end:0};const T=R.T;
+const cl=v=>Math.max(-1500,Math.min(1500,v)),sg=v=>S.me?-v:v,nmv=(k,m)=>mvName(gameWalkAt(k),m);
+const fin=(ok,head,v1)=>{T.end=1;E.legal=[];E.msg=head;E.ev=v1==null?null:sg(v1);E.note=[];
+if(v1!=null&&T.v0!=null)E.note.push(`형세: 시작 ${ev(sg(T.v0))} → 지금 ${ev(sg(v1))}`);
+if(T.w&&T.w.d>=50)E.note.push(`가장 크게 손해 본 수: ${T.w.k+1}수째 ${nmv(T.w.k,T.w.m)}, 약 ${T.w.d>=4500?"승부가 바뀔 만큼":(T.w.d/100).toFixed(1)} 손해. 추천은 ${nmv(T.w.k,T.w.b)}였습니다.`);else if(T.n)E.note.push("크게 손해 본 수는 없었습니다.");
+if(ok){dropErr(e);R.done=1;E.note.push("이 문제는 목록에서 뺐습니다. '다음 문제'를 누르세요.")}else{e.due=Date.now()+DUE;saveEL();cPut(e);E.note.push("이틀 뒤에 다시 나옵니다. 바로 해 보려면 '다시 풀기'를 누르세요.")}draw()};
+try{await boot();for(;;){if(!live())break;const mv=G.mv,my=(mv.length%2==0)!=!!S.me;E.legal=[];E.ev=null;E.msg=my&&!T.n?"문제를 준비하는 중입니다":"상대가 생각하는 중입니다";draw();
+if(!my&&!T.n&&mv[mv.length-1]==e.bad){mv.pop();T.same=1;continue}
+const legal=await legalOf(mv);if(!live())break;const over=finish(mv,legal);
+if(over){fin(!/내가 졌/.test(over),over,null);break}
+if(my){const a=await think(mv,T.v0==null?700:500,20);if(!live())break;const v=cl(a.v??0);if(T.v0==null)T.v0=v;
+if(T.n>=LN){const ok=v>=T.v0-100||v>=300;fin(ok,ok?"잘 지켰습니다":"형세가 무너졌습니다",v);break}
+T.base={k:mv.length,b:a.b,v:a.v};E.legal=legal;E.msg=`이어 두기 ${R.i+1}/${EL.length} · 내 수 ${T.n+1}/${LN} (${mv.length%2?"한":"초"} 차례)`;
+if(!T.n)E.note=[T.same?"실전에서 손해 본 바로 그 수입니다. 다른 수를 두어 보세요.":`실전에서는 ${mvName(gameWalk().g,e.bad)}를 두어 약 ${(e.d/100).toFixed(1)} 손해를 봤습니다.`,`이 자리부터 상대(${LV[S.lv][0]})와 내 수 ${LN}번을 이어 둡니다. 가장 좋은 수가 아니어도 형세만 지키면 통과입니다.`,"도중에는 평가를 알려 주지 않습니다. 기물을 크게 잃으면 멈춥니다."];else E.note=["형세를 지키며 계속 두세요."];T.same=0;draw();break}
+const best=await think(mv,500,20);if(!live())break;const B=T.base,last=mv[mv.length-1];let d=0;if(B&&B.v!=null&&best.v!=null&&last!=B.b)d=Math.max(0,Math.min(9999,B.v+best.v));T.n++;if(B&&(!T.w||d>T.w.d))T.w={k:mv.length-1,m:last,b:B.b,d};
+if(d>=300){fin(false,"여기서 멈춥니다. 크게 손해 본 수입니다",best.v==null?null:cl(-best.v));const pv=(best.pv||[]).filter(okM).slice(0,6);if(pv.length){E.note.splice(2,0,...lineInfo(mv,pv));E.line=pv.slice(0,3)}draw();break}
+const[,ms,sk]=LV[S.lv],rep=sk==20?best:await think(mv,ms,sk);if(!live())break;const om=legal.includes(rep.b)?rep.b:best.b;if(!legal.includes(om)){fin(true,"상대가 둘 수를 찾지 못했습니다",null);break}
+sndMove(gameWalk().g,om);mv.push(om)}
+}catch(x){E.msg="엔진을 불러오지 못했습니다. 새로고침한 뒤 다시 눌러 주세요.";E.note=[String(x&&x.message||x).slice(0,160)];draw()}
+E.busy=0;if(S.g&&S.g!==G)turn();else if(S.g&&E.pend){const m=E.pend;E.pend=null;if(!R.T||!R.T.end)put(m)}}
 // 지난 대국: 직접 둔 판을 최근 30판까지 이 기기에 저장한다 {id,t,b,me,rule,lv,n0:연구판에서 가져온 수의 개수,mv,ls:[[수 번호,손해]],es:{둔 수의 개수:초 기준 평가},res}
 const okG=r=>r&&typeof r.b=="string"&&/^[a-zA-Z0-9\/]{20,120}$/.test(r.b)&&Array.isArray(r.mv)&&r.mv.length&&r.mv.length<600&&r.mv.every(okM)&&Array.isArray(r.ls)&&r.ls.every(x=>Array.isArray(x)&&x.length==2&&typeof x[0]=="number"&&typeof x[1]=="number");
 const cleanG=r=>({id:+r.id||0,t:+r.t||0,b:r.b,me:r.me?1:0,rule:[0,1,2].includes(r.rule)?r.rule:0,lv:[0,1,2].includes(r.lv)?r.lv:1,n0:+r.n0||0,mv:[...r.mv],ls:r.ls.map(x=>[x[0],x[1]]),es:Object.fromEntries(Object.entries(r.es&&typeof r.es=="object"?r.es:{}).filter(([k,v])=>/^\d+$/.test(k)&&typeof v=="number")),res:typeof r.res=="string"?r.res.slice(0,200):""});
